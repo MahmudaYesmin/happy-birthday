@@ -306,15 +306,18 @@
 
   // ---- "Perfect" by Ed Sheeran via the official YouTube video; music box is the fallback ----
   const SONG_ID = '2Vv-BfVoq4g';
+  const SONG_START = 163;   // 2:43, "Darling, just hold my hand, be my girl, I'll be your man…" final chorus
   let yt = null, ytReady = false, ytFailed = false, useBox = false, on = false;
   function loadYouTube() {
     if (window.YT || document.getElementById('ytApi')) return;
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player('yt', {
         videoId: SONG_ID,
-        playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, loop: 1, playlist: SONG_ID },
+        playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, start: SONG_START },
         events: {
-          onReady: () => { ytReady = true; if (on && !useBox) yt.playVideo(); },
+          onReady: () => { ytReady = true; yt.seekTo(SONG_START, true); if (on && !useBox) yt.playVideo(); else yt.pauseVideo(); },
+          // When the song ends, jump back to the chorus instead of the beginning
+          onStateChange: e => { if (e.data === YT.PlayerState.ENDED) { yt.seekTo(SONG_START, true); yt.playVideo(); } },
           onError: () => { ytFailed = true; if (on) switchToBox(); }
         }
       });
