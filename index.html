@@ -82,6 +82,32 @@
   .stat { background:rgba(255,255,255,.08); border:1px solid rgba(255,209,102,.35); border-radius:16px; padding:14px 22px; }
   .stat b { color:var(--gold); font-size:1.8rem; display:block; }
   .stat span { font-size:.85rem; opacity:.85; }
+  /* hero portrait */
+  .portrait { width:clamp(170px,32vw,250px); aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:center 30%;
+              border:5px solid var(--rose); box-shadow:0 0 0 10px rgba(255,179,198,.15),0 0 50px rgba(255,93,143,.6);
+              margin-bottom:22px; animation:float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-10px); } }
+  /* movie slideshow */
+  .movie { position:relative; width:min(92vw,520px); aspect-ratio:3/4; border-radius:18px; overflow:hidden;
+           box-shadow:0 20px 60px rgba(0,0,0,.55); border:4px solid rgba(255,179,198,.5); background:#000; }
+  .movie img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0;
+               transition:opacity 1.4s ease; transform:scale(1.0); }
+  .movie img.show { opacity:1; animation:kenburns 6s ease-out forwards; }
+  @keyframes kenburns { from { transform:scale(1.0) translate(0,0); } to { transform:scale(1.14) translate(-2%,-2%); } }
+  .movie .cap { position:absolute; left:0; right:0; bottom:0; padding:40px 16px 18px; z-index:2;
+                background:linear-gradient(transparent,rgba(0,0,0,.75)); font-family:'Great Vibes',cursive;
+                font-size:clamp(1.6rem,5vw,2.2rem); color:#fff; transition:opacity .6s; }
+  /* us + memories */
+  .us { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; max-width:1000px; width:100%; }
+  .us img, .memories img { width:100%; border-radius:14px; display:block; box-shadow:0 10px 30px rgba(0,0,0,.45);
+                           transition:transform .3s; cursor:zoom-in; }
+  .us img { height:300px; object-fit:cover; }
+  .us img:hover, .memories img:hover { transform:scale(1.03); }
+  .memories { columns:3 220px; column-gap:14px; max-width:1050px; width:100%; }
+  .memories img { margin-bottom:14px; break-inside:avoid; }
+  .lightbox { position:fixed; inset:0; z-index:80; background:rgba(10,0,15,.92); display:flex; align-items:center;
+              justify-content:center; cursor:zoom-out; }
+  .lightbox img { max-width:92vw; max-height:90vh; border-radius:10px; box-shadow:0 0 60px rgba(255,93,143,.4); }
   .music { position:fixed; right:20px; bottom:20px; z-index:60; width:54px; height:54px; border-radius:50%;
            border:none; cursor:pointer; font-size:1.5rem; color:var(--deep);
            background:linear-gradient(135deg,var(--rose),var(--gold)); box-shadow:0 6px 24px rgba(255,93,143,.5); }
@@ -118,6 +144,7 @@
 <!-- BIRTHDAY (on/after 6 January) -->
 <div id="party" class="hidden">
   <section>
+    <img class="portrait" src="photos/hero.jpg" alt="Mahmuda holding a lily">
     <p class="sub">To the most beautiful soul</p>
     <h1 class="script">Happy Birthday<br>Mahmuda</h1>
     <div class="big25">25</div>
@@ -133,6 +160,24 @@
       <div class="icing"></div>
       <div class="layer l2"></div>
       <div class="layer l1"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="script">A little movie of you</h2>
+    <div class="movie" id="movie"><div class="cap" id="movieCap"></div></div>
+  </section>
+
+  <section>
+    <h2 class="script">Us ♥</h2>
+    <p class="sub" style="margin:-8px 0 26px">My favourite place in the world is right next to you.</p>
+    <div class="us">
+      <img src="photos/us-1.jpg" alt="Us together">
+      <img src="photos/us-2.jpg" alt="Us in the garden">
+      <img src="photos/hands.jpg" alt="Holding hands">
+      <img src="photos/us-3.jpg" alt="Us together outdoors">
+      <img src="photos/matching.jpg" alt="Matching purple">
+      <img src="photos/us-4.jpg" alt="Us in purple">
     </div>
   </section>
 
@@ -162,6 +207,12 @@
     <h2 class="script">Things I love about you</h2>
     <p class="hint" style="margin-bottom:24px">Tap each heart</p>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2 class="script">Every version of you</h2>
+    <p class="sub" style="margin:-8px 0 26px">Tap any photo to see it bigger.</p>
+    <div class="memories" id="memories"></div>
   </section>
 
   <section>
@@ -252,6 +303,46 @@
       'You make ordinary moments feel magical',
       'You are my peace and my home'
     ];
+    // memories gallery
+    const mem = document.getElementById('memories');
+    for (let i = 1; i <= 15; i++) {
+      const img = document.createElement('img');
+      img.src = `photos/her-${String(i).padStart(2, '0')}.jpg`;
+      img.alt = 'Mahmuda'; img.loading = 'lazy';
+      mem.appendChild(img);
+    }
+
+    // movie slideshow (Ken Burns style)
+    const scenes = [
+      ['hero', 'Happy 25th, my love'], ['her-02', 'Elegant as always'], ['us-2', 'You and me'],
+      ['her-13', 'That smile…'], ['her-05', 'Graceful in purple'], ['hands', 'Hold my hand forever'],
+      ['her-09', 'Golden-hour girl'], ['her-07', 'Queen of every frame'], ['us-4', 'My favourite person'],
+      ['her-15', 'Simply beautiful'], ['her-11', 'Sunshine in human form'], ['us-1', 'Forever us ♥']
+    ];
+    const movie = document.getElementById('movie'), cap = document.getElementById('movieCap');
+    const frames = scenes.map(([f]) => {
+      const img = document.createElement('img');
+      img.src = `photos/${f}.jpg`; img.alt = '';
+      movie.insertBefore(img, cap); return img;
+    });
+    let scene = 0;
+    const showScene = () => {
+      frames.forEach((f, i) => f.classList.toggle('show', i === scene));
+      cap.style.opacity = 0;
+      setTimeout(() => { cap.textContent = scenes[scene][1]; cap.style.opacity = 1; }, 500);
+      scene = (scene + 1) % frames.length;
+    };
+    showScene(); setInterval(showScene, 4500);
+
+    // tap a photo to enlarge
+    document.querySelectorAll('.us img, .memories img').forEach(img => img.onclick = () => {
+      const lb = document.createElement('div');
+      lb.className = 'lightbox';
+      lb.innerHTML = `<img src="${img.src}" alt="">`;
+      lb.onclick = () => lb.remove();
+      document.body.appendChild(lb);
+    });
+
     const grid = document.getElementById('grid');
     reasons.forEach(r => {
       const card = document.createElement('div');
