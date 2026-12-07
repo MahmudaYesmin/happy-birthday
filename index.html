@@ -82,6 +82,17 @@
   .stat { background:rgba(255,255,255,.08); border:1px solid rgba(255,209,102,.35); border-radius:16px; padding:14px 22px; }
   .stat b { color:var(--gold); font-size:1.8rem; display:block; }
   .stat span { font-size:.85rem; opacity:.85; }
+  .music { position:fixed; right:20px; bottom:20px; z-index:60; width:54px; height:54px; border-radius:50%;
+           border:none; cursor:pointer; font-size:1.5rem; color:var(--deep);
+           background:linear-gradient(135deg,var(--rose),var(--gold)); box-shadow:0 6px 24px rgba(255,93,143,.5); }
+  .music.on { animation:pulse 1.2s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.12); } }
+  .nowplaying { position:fixed; left:16px; bottom:16px; z-index:60; display:flex; align-items:center; gap:10px;
+                background:rgba(20,4,26,.85); border:1px solid rgba(255,179,198,.35); border-radius:14px;
+                padding:8px 12px 8px 8px; backdrop-filter:blur(6px); font-size:.8rem; }
+  .nowplaying #yt, .nowplaying iframe { width:128px; height:72px; border-radius:8px; display:block; }
+  .nowplaying b { color:var(--gold); display:block; font-size:.9rem; }
+  @media (max-width:520px) { .nowplaying #yt, .nowplaying iframe { width:96px; height:54px; } }
   canvas#confetti { position:fixed; inset:0; pointer-events:none; z-index:50; }
   footer { position:relative; z-index:1; text-align:center; padding:30px; opacity:.6; font-size:.85rem; }
 </style>
@@ -167,6 +178,12 @@
   </section>
 </div>
 
+<div class="nowplaying hidden" id="nowPlaying">
+  <div id="yt"></div>
+  <div><b>Perfect</b>Ed Sheeran ♥</div>
+</div>
+<button class="music hidden" id="musicBtn" title="Play / pause music" aria-label="Play or pause music">♪</button>
+
 <footer>Made with love, only for Mahmuda Yesmin ♥</footer>
 
 <script>
@@ -206,6 +223,7 @@
     document.getElementById('waiting').classList.add('hidden');
     document.getElementById('party').classList.remove('hidden');
     burst(220);
+    loadYouTube();
 
     // candles
     const wrap = document.getElementById('candles');
@@ -245,6 +263,95 @@
       grid.appendChild(card);
     });
   }
+
+  // ---- music box "Happy Birthday" (public domain melody), synthesised with Web Audio ----
+  const Music = (() => {
+    const N = { C4:261.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99 };
+    const tune = [
+      ['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
+      ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+      ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
+      ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]
+    ];
+    const BEAT = 0.42;
+    let ctx, master, playing = false, timer;
+    function note(freq, t, len) {
+      [1, 2, 4].forEach((mult, i) => {            // bell-like partials
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = i ? 'sine' : 'triangle';
+        o.frequency.value = freq * mult;
+        const peak = [0.32, 0.12, 0.04][i];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(len, 0.5) * 1.6);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + Math.max(len, 0.5) * 1.7);
+      });
+    }
+    function playOnce() {
+      let t = ctx.currentTime + 0.1;
+      tune.forEach(([n, b]) => { note(N[n], t, b * BEAT); t += b * BEAT; });
+      return (t - ctx.currentTime) * 1000 + 1500;   // short rest before looping
+    }
+    function loop() { if (!playing) return; timer = setTimeout(loop, playOnce()); }
+    return {
+      start() {
+        if (playing) return;
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (!master) { master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination); }
+        ctx.resume(); playing = true; loop();
+      },
+      stop() { playing = false; clearTimeout(timer); if (ctx) ctx.suspend(); },
+      get playing() { return playing; }
+    };
+  })();
+
+  // ---- "Perfect" by Ed Sheeran via the official YouTube video; music box is the fallback ----
+  const SONG_ID = '2Vv-BfVoq4g';
+  let yt = null, ytReady = false, ytFailed = false, useBox = false, on = false;
+  function loadYouTube() {
+    if (window.YT || document.getElementById('ytApi')) return;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player('yt', {
+        videoId: SONG_ID,
+        playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, loop: 1, playlist: SONG_ID },
+        events: {
+          onReady: () => { ytReady = true; if (on && !useBox) yt.playVideo(); },
+          onError: () => { ytFailed = true; if (on) switchToBox(); }
+        }
+      });
+    };
+    const s = document.createElement('script');
+    s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { ytFailed = true; if (on) switchToBox(); };
+    document.head.appendChild(s);
+  }
+  function switchToBox() {
+    useBox = true;
+    document.getElementById('nowPlaying').classList.add('hidden');
+    if (on) Music.start();
+  }
+
+  const musicBtn = document.getElementById('musicBtn');
+  function setMusic(state) {
+    on = state;
+    if (useBox || ytFailed) { useBox = true; on ? Music.start() : Music.stop(); }
+    else if (ytReady) { on ? yt.playVideo() : yt.pauseVideo(); }
+    musicBtn.classList.toggle('on', on);
+    musicBtn.textContent = on ? '♪' : '🔇';
+  }
+  musicBtn.onclick = e => { e.stopPropagation(); setMusic(!on); };
+  // Browsers only allow sound after a tap, so start on the first tap anywhere on the party page
+  let musicStarted = false;
+  document.addEventListener('click', () => {
+    if (musicStarted || document.getElementById('party').classList.contains('hidden')) return;
+    musicStarted = true;
+    musicBtn.classList.remove('hidden');
+    if (!ytFailed) document.getElementById('nowPlaying').classList.remove('hidden');
+    setMusic(true);
+    // If YouTube hasn't loaded within 8 seconds, fall back to the music box
+    setTimeout(() => { if (on && !ytReady && !useBox) switchToBox(); }, 8000);
+  });
 
   // floating hearts
   const hearts = document.getElementById('hearts');
