@@ -122,8 +122,9 @@
   @media (max-width:640px) { .us { grid-template-columns:repeat(2,1fr); gap:14px; } }
 
   /* ---------- little details (flip cards) ---------- */
-  .details { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px; max-width:1180px; width:100%; }
-  .dcard { perspective:1200px; height:430px; cursor:pointer; }
+  .details { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; max-width:1240px; width:100%; }
+  .dcard { perspective:1200px; width:clamp(200px,18vw,228px); height:430px; cursor:pointer; flex:none; }
+  @media (max-width:520px) { .dcard { width:min(86vw,300px); } }
   .dinner { position:relative; width:100%; height:100%; transition:transform .9s cubic-bezier(.2,.7,.2,1); transform-style:preserve-3d; }
   .dcard.flip .dinner { transform:rotateY(180deg); }
   .dface { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px; overflow:hidden; }
@@ -132,9 +133,9 @@
   .dfront .num { font:300 .7rem var(--sans); letter-spacing:.3em; color:var(--gold2); margin-top:10px; }
   .dfront h3 { font-family:var(--script); font-weight:400; font-size:2.1rem; line-height:1.1; }
   .dback { transform:rotateY(180deg); background:linear-gradient(160deg,var(--wine),var(--burg)); border:1px solid rgba(230,201,143,.45);
-           display:flex; flex-direction:column; justify-content:center; padding:30px 26px; box-shadow:0 20px 45px rgba(0,0,0,.45); }
+           display:flex; flex-direction:column; justify-content:center; padding:24px 18px; box-shadow:0 20px 45px rgba(0,0,0,.45); }
   .dback h3 { font-family:var(--script); font-weight:400; font-size:2.2rem; color:var(--gold); }
-  .dback p { font-size:1.12rem; line-height:1.65; color:var(--blush); margin:12px 0 4px; font-style:italic; }
+  .dback p { font-size:1.05rem; line-height:1.55; color:var(--blush); margin:12px 0 4px; font-style:italic; }
   .dback .btn { align-self:center; padding:11px 24px; font-size:.85rem; }
   .flip-hint { font:300 .8rem var(--sans); letter-spacing:.12em; opacity:.6; margin-top:22px; }
 
@@ -402,7 +403,7 @@
   const US = [['us-1','Us'],['us-2','Us in the garden'],['hands','Holding hands'],['us-3','Us, out in the sun'],['matching','Matching purple'],['us-4','Us in purple']];
 
   const DETAILS = [
-    { title:'Her smile', cover:'d-smile1', type:'grid',
+    { title:'Her smile', cover:'her-01', type:'grid',
       text:'The smile I could never get tired of. It turns ordinary days into the best ones, and it is still the first thing I look for.',
       lead:'The smile I could never get tired of.',
       photos:[['d-smile1',''],['hero',''],['her-01',''],['d-smile2',''],['her-15',''],['us-4','']] },
