@@ -203,8 +203,6 @@
     return { isToday, partyWindow, next };
   }
 
-  const info = birthdayInfo();
-  if (preview || info.partyWindow) startParty(); else startCountdown(info.next);
 
   function startCountdown(target) {
     const pad = n => String(n).padStart(2, '0');
@@ -389,6 +387,11 @@
     }
     requestAnimationFrame(loop);
   })();
+
+  // Decide which view to show. This runs last, after confetti, music and the
+  // other variables above exist; calling it earlier crashed birthday mode.
+  const info = birthdayInfo();
+  if (preview || info.partyWindow) startParty(); else startCountdown(info.next);
 </script>
 </body>
 </html>
