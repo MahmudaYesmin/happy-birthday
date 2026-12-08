@@ -396,15 +396,15 @@
 
   /* =========== flowers on every page: colour-matched corner bouquets that bloom in and sway softly =========== */
   main#party > section, #waiting { isolation:isolate; }
-  .flora { position:absolute; z-index:-1; width:var(--fs,clamp(150px,24vw,330px)); aspect-ratio:1; pointer-events:none; overflow:visible; }
-  .flora.tl { left:-2%; top:-1%; } .flora.tr { right:-2%; top:-1%; transform:scaleX(-1); }
-  .flora.bl { left:-2%; bottom:-1%; transform:scaleY(-1); } .flora.br { right:-2%; bottom:-1%; transform:scale(-1,-1); }
+  .flora { position:absolute; z-index:-1; width:var(--fs,clamp(200px,31vw,450px)); aspect-ratio:1; pointer-events:none; overflow:visible; }
+  .flora.tl { left:-1%; top:0; } .flora.tr { right:-1%; top:0; transform:scaleX(-1); }
+  .flora.bl { left:-1%; bottom:0; transform:scaleY(-1); } .flora.br { right:-1%; bottom:0; transform:scale(-1,-1); }
   .flora .fg { transform-box:view-box; transform-origin:0 0; transform:scale(.2) rotate(-25deg); opacity:0;
                transition:transform 1.8s cubic-bezier(.2,1,.3,1), opacity 1.2s ease; transition-delay:var(--fd,0s); }
   .flora.on .fg { transform:none; opacity:1; }
   .flora .sw { transform-box:view-box; transform-origin:0 0; animation:florasway var(--sd,9s) ease-in-out infinite alternate; }
   @keyframes florasway { from { transform:rotate(-1.6deg); } to { transform:rotate(1.8deg) scale(1.01); } }
-  @media (max-width:640px) { .flora { --fs:clamp(110px,34vw,170px); } }
+  @media (max-width:640px) { .flora { --fs:clamp(140px,42vw,210px); } }
 
   /* =========== "about Mridu" board: her in the middle, twelve things around her, each hidden by a butterfly =========== */
   .board { position:relative; width:min(1060px,97vw); margin:0 auto; padding:clamp(26px,4vw,48px) clamp(14px,3vw,40px) 40px; color:#2d2326; border-radius:6px; overflow:hidden;
