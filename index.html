@@ -393,6 +393,19 @@
 
 
 
+
+  /* =========== flowers on every page: colour-matched corner bouquets that bloom in and sway softly =========== */
+  main#party > section, #waiting { isolation:isolate; }
+  .flora { position:absolute; z-index:-1; width:var(--fs,clamp(150px,24vw,330px)); aspect-ratio:1; pointer-events:none; overflow:visible; }
+  .flora.tl { left:-2%; top:-1%; } .flora.tr { right:-2%; top:-1%; transform:scaleX(-1); }
+  .flora.bl { left:-2%; bottom:-1%; transform:scaleY(-1); } .flora.br { right:-2%; bottom:-1%; transform:scale(-1,-1); }
+  .flora .fg { transform-box:view-box; transform-origin:0 0; transform:scale(.2) rotate(-25deg); opacity:0;
+               transition:transform 1.8s cubic-bezier(.2,1,.3,1), opacity 1.2s ease; transition-delay:var(--fd,0s); }
+  .flora.on .fg { transform:none; opacity:1; }
+  .flora .sw { transform-box:view-box; transform-origin:0 0; animation:florasway var(--sd,9s) ease-in-out infinite alternate; }
+  @keyframes florasway { from { transform:rotate(-1.6deg); } to { transform:rotate(1.8deg) scale(1.01); } }
+  @media (max-width:640px) { .flora { --fs:clamp(110px,34vw,170px); } }
+
   /* =========== "about Mridu" board: her in the middle, twelve things around her, each hidden by a butterfly =========== */
   .board { position:relative; width:min(1060px,97vw); margin:0 auto; padding:clamp(26px,4vw,48px) clamp(14px,3vw,40px) 40px; color:#2d2326; border-radius:6px; overflow:hidden;
            background:repeating-linear-gradient(0deg,rgba(225,160,175,.22) 0 1px,transparent 1px 28px), repeating-linear-gradient(90deg,rgba(225,160,175,.22) 0 1px,transparent 1px 28px), #fdf3ef;
@@ -855,6 +868,7 @@
     *, *::before, *::after { animation:none !important; transition:none !important; }
     .reveal, .reveal > *, .card { opacity:1 !important; transform:none !important; filter:none !important; }
     .balloon, .confp { display:none; }
+    .flora .fg { opacity:1 !important; transform:none !important; }
     .pin *, #opening * { opacity:1 !important; transform:none !important; clip-path:none !important; stroke-dashoffset:0 !important; }
   }
 </style>
@@ -1281,7 +1295,7 @@
     player.classList.remove('hidden');
     burst(200);
     buildScene(); buildCandles(); buildUs(); buildDetails(); buildStory(); buildReasons(); buildMovie(); buildLanterns();
-    buildPinIntro(); buildOpening(); setupReveal(); setupEnvelope(); loadYouTube();
+    buildPinIntro(); buildOpening(); setupReveal(); buildFlora(); setupEnvelope(); loadYouTube();
     autoStartSong();
   }
 
@@ -1855,6 +1869,97 @@
   }
 
 
+
+
+  /* ================= flowers on every page ================= */
+  // palettes are matched to each page's background so the flowers feel part of the design, never pasted on
+  const FLORA_PAL = {
+    wine:    { rose: [['#f3a6b8', '#c84f72', '#7a1832'], ['#ffe1e8', '#f0a9bc', '#c9708c']], peony: ['#fbd3dd', '#e88aa4', '#a83a5c'], leaf: ['#5f7d4f', '#2f4a2a'], gold: '#d9b26f', filler: '#fbe9d7', op: .92 },
+    pastel:  { rose: [['#fff0f3', '#f9c5d1', '#e58fa6'], ['#fff6e8', '#ffd8b0', '#f0a877']], peony: ['#fde7ef', '#f6b8cb', '#e07f9d'], leaf: ['#9cbf8f', '#5e8a5a'], gold: '#c3aed6', filler: '#ffffff', daisy: true, op: .95 },
+    cream:   { rose: [['#ffd6dc', '#e86a84', '#9e1d3a'], ['#fff3e6', '#f3cfae', '#c99a6a']], peony: ['#ffe3e8', '#f2a2b4', '#c4506e'], leaf: ['#7f9a6a', '#4b6a3e'], gold: '#c9a663', filler: '#ffffff', op: .95 },
+    pressed: { rose: [['#f4c9c9', '#d98c8c', '#a85a5a'], ['#fbe7b5', '#e6c06a', '#b88a2e']], peony: ['#f6dcd6', '#e3aaa0', '#b06d62'], leaf: ['#a3b28a', '#6f7f57'], gold: '#d1a96a', filler: '#fffaf0', daisy: true, op: .85 },
+    dried:   { rose: [['#f1d5cf', '#c9958c', '#8e5a52'], ['#f7ecd9', '#dcc6a2', '#a88c63']], peony: ['#f3e0da', '#d6aaa0', '#9c6b62'], leaf: ['#8f9b78', '#5d6a4c'], gold: '#c8a77a', filler: '#fdf6ea', op: .9 },
+    dusk:    { rose: [['#f6d9c9', '#d9a088', '#8c5440'], ['#fff1dc', '#ead0a4', '#b8925a']], peony: ['#f7e1d5', '#dfae98', '#9c6250'], leaf: ['#7d8c66', '#465238'], gold: '#e3c48a', filler: '#fff4e2', op: .9 },
+    blush:   { rose: [['#ffe4ec', '#f59ab4', '#c94d75'], ['#fff2f6', '#f8c9d8', '#e48aa8']], peony: ['#ffe9f0', '#f7b3c8', '#d9668c'], leaf: ['#8fae84', '#557a52'], gold: '#e7a3b8', filler: '#ffffff', op: .95 }
+  };
+  let floraId = 0;
+  function floraCluster(pal) {
+    const P = FLORA_PAL[pal], id = 'fl' + (floraId++), R = (a, b) => a + Math.random() * (b - a);
+    let defs = '', g = '';
+    P.rose.forEach((c, i) => { defs += `<radialGradient id="${id}r${i}" cx=".4" cy=".35"><stop offset="0" stop-color="${c[0]}"/><stop offset=".65" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`; });
+    defs += `<radialGradient id="${id}p" cx=".5" cy=".5"><stop offset="0" stop-color="${P.peony[2]}"/><stop offset=".45" stop-color="${P.peony[1]}"/><stop offset="1" stop-color="${P.peony[0]}"/></radialGradient>`;
+    defs += `<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.leaf[0]}"/><stop offset="1" stop-color="${P.leaf[1]}"/></linearGradient>`;
+    // leafy sprays fanning out from the corner
+    const spray = (ang, len, round, gold) => {
+      const a = ang * Math.PI / 180, ex = Math.cos(a) * len, ey = Math.sin(a) * len, mx = ex * .5 - ey * .12, my = ey * .5 + ex * .12;
+      let h = `<path d="M8 8Q${mx.toFixed(0)} ${my.toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="${gold ? P.gold : P.leaf[1]}" stroke-width="${gold ? 1 : 1.6}" fill="none"/>`;
+      for (let t = .18; t < 1; t += round ? .11 : .13) {
+        const x = (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * mx + t * t * ex, y = (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * my + t * t * ey, d = ang + (t * 360 % 2 ? 0 : 0);
+        [-1, 1].forEach(sd => {
+          const la = ang + sd * 50, sz = (round ? 9 : 13) * (1.15 - t * .5);
+          h += round ? `<circle cx="${(x + Math.cos(la * Math.PI / 180) * sz * .9).toFixed(1)}" cy="${(y + Math.sin(la * Math.PI / 180) * sz * .9).toFixed(1)}" r="${(sz * .62).toFixed(1)}" fill="${gold ? P.gold : `url(#${id}l)`}" opacity="${gold ? .75 : .92}"/>`
+                     : `<ellipse cx="${(x + Math.cos(la * Math.PI / 180) * sz * .7).toFixed(1)}" cy="${(y + Math.sin(la * Math.PI / 180) * sz * .7).toFixed(1)}" rx="${(sz * .32).toFixed(1)}" ry="${sz.toFixed(1)}" transform="rotate(${la + 90} ${(x + Math.cos(la * Math.PI / 180) * sz * .7).toFixed(1)} ${(y + Math.sin(la * Math.PI / 180) * sz * .7).toFixed(1)})" fill="${gold ? P.gold : `url(#${id}l)`}" opacity="${gold ? .7 : .95}"/>`;
+        });
+      }
+      return h;
+    };
+    g += spray(R(4, 12), R(230, 270), false) + spray(R(78, 86), R(230, 270), false) + spray(R(38, 50), R(250, 285), true) + spray(R(22, 30), R(170, 200), false, true) + spray(R(60, 68), R(170, 200), true, true);
+    // baby's breath
+    for (let k = 0; k < 4; k++) {
+      const a = R(15, 75) * Math.PI / 180, L = R(150, 210), ex = Math.cos(a) * L, ey = Math.sin(a) * L;
+      g += `<path d="M30 30L${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="${P.leaf[0]}" stroke-width=".8" opacity=".7"/>`;
+      for (let j = 0; j < 7; j++) g += `<circle cx="${(ex + R(-14, 14)).toFixed(1)}" cy="${(ey + R(-14, 14)).toFixed(1)}" r="${R(1.6, 3.2).toFixed(1)}" fill="${P.filler}" opacity=".9"/>`;
+    }
+    // peony: ruffled layered petals
+    const peony = (x, y, r) => {
+      let h = `<g transform="translate(${x} ${y}) rotate(${R(0, 60).toFixed(0)})">`;
+      [[9, 1], [8, .8], [7, .6], [6, .42]].forEach(([n, f], li) => {
+        for (let k = 0; k < n; k++) {
+          const Rr = r * f, a = k * 360 / n + li * 17;
+          h += `<path d="M0 0C${-Rr * .75} ${-Rr * .15} ${-Rr * .8} ${-Rr * .95} ${-Rr * .28} ${-Rr}Q${-Rr * .1} ${-Rr * .86} 0 ${-Rr * .97}Q${Rr * .1} ${-Rr * .86} ${Rr * .28} ${-Rr}C${Rr * .8} ${-Rr * .95} ${Rr * .75} ${-Rr * .15} 0 0Z" transform="rotate(${a})" fill="url(#${id}p)" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>`;
+        }
+      });
+      for (let k = 0; k < 9; k++) h += `<circle cx="${R(-r * .14, r * .14).toFixed(1)}" cy="${R(-r * .14, r * .14).toFixed(1)}" r="${(r * .05).toFixed(1)}" fill="${P.gold}"/>`;
+      return h + '</g>';
+    };
+    const daisy = (x, y, r) => {
+      let h = `<g transform="translate(${x} ${y})">`;
+      for (let k = 0; k < 16; k++) h += `<ellipse cy="${-r * .55}" rx="${r * .14}" ry="${r * .5}" transform="rotate(${k * 22.5})" fill="#fffdf8" stroke="rgba(0,0,0,.08)" stroke-width=".5"/>`;
+      return h + `<circle r="${r * .28}" fill="#f2c14e"/></g>`;
+    };
+    const bud = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${R(-40, 40).toFixed(0)})"><path d="M0 ${r}C${-r * .9} ${r * .2} ${-r * .6} ${-r * .9} 0 ${-r}C${r * .6} ${-r * .9} ${r * .9} ${r * .2} 0 ${r}Z" fill="${c}"/><path d="M0 ${r}C${-r * .5} ${r * .7} ${-r * .7} ${r * 1.2} 0 ${r * 1.6}C${r * .7} ${r * 1.2} ${r * .5} ${r * .7} 0 ${r}Z" fill="${P.leaf[0]}"/></g>`;
+    // the blooms, nestled into the corner
+    g += bud(R(190, 215), R(55, 75), 9, P.rose[0][1]) + bud(R(55, 80), R(195, 215), 8, P.rose[1][1]) + bud(R(150, 170), R(130, 150), 7, P.peony[1]);
+    g += peony(R(128, 140), R(54, 64), R(30, 36));
+    g += rose(R(62, 72), R(62, 72), R(40, 46), `${id}r0`, P.rose[0][2]);
+    g += rose(R(46, 56), R(138, 150), R(24, 28), `${id}r1`, P.rose[1][2]);
+    if (P.daisy) g += daisy(R(105, 118), R(118, 130), 17) + daisy(R(200, 214), R(28, 40), 12);
+    else g += rose(R(108, 118), R(116, 126), R(17, 20), `${id}r1`, P.rose[1][2]);
+    return `<svg class="flora-svg" viewBox="0 0 300 300" style="width:100%;height:100%;overflow:visible;opacity:${P.op}"><defs>${defs}</defs><g class="fg"><g class="sw" style="--sd:${R(7, 11).toFixed(1)}s">${g}</g></g></svg>`;
+  }
+  function buildFlora() {
+    if (!document.getElementById('party')) return;
+    const PLAN = [['#waiting', 'wine', 'tl br'], ['#pinHero', 'pastel', 'tl bl'], ['#opening', 'cream', 'tl tr'], ['#changed', 'pressed', 'tr bl'],
+      ['#scrap', 'dried', 'tl br'], ['#journal', 'dusk', 'tl tr bl br'], ['#top', 'wine', 'tl br'], ['#storySection', 'wine', 'tl br'], ['#letterSection', 'wine', 'tr bl br']];
+    // the remaining chapters alternate corners so the page never feels repetitive
+    const generic = [...document.querySelectorAll('main#party > section.reveal')].filter(x => !x.id || !['cake', 'storySection', 'letterSection'].includes(x.id));
+    generic.forEach((x, i) => PLAN.push([x, 'wine', i % 2 ? 'tr bl' : 'tl br']));
+    const all = [];
+    PLAN.forEach(([sel, pal, corners]) => {
+      const sec = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!sec) return;
+      corners.split(' ').forEach((c, k) => {
+        const d = document.createElement('div');
+        d.className = 'flora ' + c; d.setAttribute('aria-hidden', 'true');
+        d.innerHTML = floraCluster(pal);
+        d.querySelector('.fg').style.setProperty('--fd', (k * .25) + 's');
+        sec.insertBefore(d, sec.firstChild); all.push(d);
+      });
+    });
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .05 });
+      all.forEach(d => io.observe(d));
+    } else all.forEach(d => d.classList.add('on'));
+  }
 
   /* ================= Pinterest-style intro sections ================= */
   const doodleFly = (c1, c2) => `<svg viewBox="0 0 100 80"><g class="wl"><path d="M50 40C40 10 10 2 4 14C0 26 20 38 48 42Z" fill="${c1}" stroke="#2b2b3a" stroke-width="3"/><path d="M48 44C30 46 14 60 22 72C30 80 44 64 49 48Z" fill="${c2}" stroke="#2b2b3a" stroke-width="3"/></g>
