@@ -15,7 +15,7 @@
     --rose:#e9a3b7; --blush:#f7d6df; --gold:#e6c98f; --gold2:#c9a663; --cream:#fbf3e6;
     --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes',cursive; --sans:'Jost',system-ui,sans-serif;
     /* heart cursors: outline everywhere, filled rose heart on anything you can tap */
-    --cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 19.5 3 11a6.5 6.5 0 0 1 13-3 6.5 6.5 0 0 1 13 3c0 8.5-13 17-13 17z' fill='%23f7d6df' fill-opacity='.35' stroke='%23e9a3b7' stroke-width='2.4'/%3E%3C/svg%3E") 14 13, auto;
+    --cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd1de'/%3E%3Cstop offset='.55' stop-color='%23f07fa3'/%3E%3Cstop offset='1' stop-color='%23c43d68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 28S3 19.5 3 11a6.5 6.5 0 0 1 13-3 6.5 6.5 0 0 1 13 3c0 8.5-13 17-13 17z' fill='url(%23g)' stroke='%23f6e3b4' stroke-width='1.6'/%3E%3Cellipse cx='10' cy='10' rx='3' ry='2' transform='rotate(-35 10 10)' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E") 13 12, auto;
     --cp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7a8c0'/%3E%3Cstop offset='1' stop-color='%23d14a74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 29S2 20 2 10.8a7 7 0 0 1 14-3.2 7 7 0 0 1 14 3.2C30 20 16 29 16 29z' fill='url(%23g)' stroke='%23e6c98f' stroke-width='1.6'/%3E%3C/svg%3E") 16 14, pointer;
   }
   html, body { cursor:var(--cd); }
@@ -513,6 +513,7 @@
   @keyframes pulse { 50% { transform:scale(1.1); } }
   @media (max-width:520px) { .player #yt, .player iframe { width:88px; height:50px; } .player { font-size:.7rem; } }
 
+  canvas#trail { position:fixed; inset:0; pointer-events:none; z-index:99; }
   canvas#confetti { position:fixed; inset:0; pointer-events:none; z-index:80; }
   footer { position:relative; z-index:1; text-align:center; padding:40px 20px 110px; opacity:.6; font-style:italic; }
 
@@ -525,6 +526,7 @@
 <body>
 <div class="ambient" id="ambient"></div>
 <canvas id="confetti"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
 
 <!-- ================= COUNTDOWN (until 6 Jan 2027, 00:00 Bangladesh time) ================= -->
 <section id="waiting">
@@ -1669,6 +1671,46 @@
     }
     requestAnimationFrame(loop);
   })();
+
+  /* ================= cursor trail: little hearts and gold sparkles that fade away ================= */
+  if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tcv = document.getElementById('trail'), tx = tcv.getContext('2d');
+    let tps = [], running = false, lastX = 0, lastY = 0, n = 0;
+    const fit = () => { const d = devicePixelRatio || 1; tcv.width = innerWidth * d; tcv.height = innerHeight * d; tx.setTransform(d, 0, 0, d, 0, 0); };
+    fit(); addEventListener('resize', fit);
+    const heart = (x, y, sz) => { tx.beginPath(); tx.moveTo(x, y + sz * .35);
+      tx.bezierCurveTo(x - sz * .1, y + sz * .1, x - sz * .5, y + sz * .05, x - sz * .5, y - sz * .2);
+      tx.bezierCurveTo(x - sz * .5, y - sz * .55, x - sz * .05, y - sz * .6, x, y - sz * .3);
+      tx.bezierCurveTo(x + sz * .05, y - sz * .6, x + sz * .5, y - sz * .55, x + sz * .5, y - sz * .2);
+      tx.bezierCurveTo(x + sz * .5, y + sz * .05, x + sz * .1, y + sz * .1, x, y + sz * .35); tx.fill(); };
+    const COLS = ['247,168,192', '240,127,163', '255,209,222', '230,201,143'];
+    addEventListener('mousemove', e => {
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      if (dist < 6) return;
+      lastX = e.clientX; lastY = e.clientY;
+      const k = n++ % 3;
+      tps.push({ x: e.clientX + (Math.random() - .5) * 6, y: e.clientY + 6 + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: .3 + Math.random() * .5,
+                 sz: k === 2 ? 3 + Math.random() * 2 : 7 + Math.random() * 6, life: 1, decay: .011 + Math.random() * .009, spark: k === 2,
+                 c: k === 2 ? COLS[3] : COLS[Math.floor(Math.random() * 3)], rot: (Math.random() - .5) * .6 });
+      if (tps.length > 70) tps.shift();
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+    function draw() {
+      tx.clearRect(0, 0, innerWidth, innerHeight);
+      tps = tps.filter(p => p.life > 0);
+      for (const p of tps) {
+        p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+        const a = Math.max(p.life, 0), sz = p.sz * (.4 + .6 * a);
+        tx.save(); tx.translate(p.x, p.y); tx.rotate(p.rot);
+        tx.shadowColor = `rgba(${p.c},${a})`; tx.shadowBlur = 10;
+        tx.fillStyle = `rgba(${p.c},${a * .9})`;
+        if (p.spark) { tx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? sz * .35 : sz * 1.3, an = i * Math.PI / 4; tx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } tx.fill(); }
+        else heart(0, 0, sz);
+        tx.restore();
+      }
+      if (tps.length) requestAnimationFrame(draw); else { running = false; tx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+  }
 
   /* ================= start (runs last, after everything above exists) ================= */
   if (preview || Date.now() >= RELEASE) startParty(); else startCountdown();
