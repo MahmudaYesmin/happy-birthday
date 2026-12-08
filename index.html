@@ -1595,17 +1595,23 @@
   const reallyPlaying = () => useBox ? MusicBox.isOn() : (ytReady && yt.getPlayerState && yt.getPlayerState() === 1);
   function autoStartSong() {
     setPlaying(true);
-    setTimeout(() => { if (!reallyPlaying()) showGate(); }, 2600);
+    // give YouTube time to load; only ask for a tap if the song really isn't playing
+    let waited = 0;
+    const t = setInterval(() => {
+      waited += 500;
+      if (reallyPlaying()) { clearInterval(t); return; }
+      if ((ytReady || useBox) && waited >= 2500 || waited >= 6000) { clearInterval(t); showGate(); }
+    }, 500);
   }
   function showGate() {
     if (wishStage !== 'idle' && wishStage !== 'done') return;
     gate.classList.remove('hidden'); requestAnimationFrame(() => gate.classList.add('on'));
-    const go = () => {
-      ['pointerdown', 'keydown', 'touchend'].forEach(ev => removeEventListener(ev, go, true));
-      gate.classList.remove('on'); setTimeout(() => gate.classList.add('hidden'), 900);
-      setPlaying(true); burst(160);
-    };
-    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, go, true));
+    const evs = ['pointerdown', 'keydown', 'touchend'];
+    const close = () => { evs.forEach(ev => removeEventListener(ev, go, true)); clearInterval(watch);
+                          gate.classList.remove('on'); setTimeout(() => gate.classList.add('hidden'), 900); };
+    const go = () => { close(); setPlaying(true); burst(160); };
+    const watch = setInterval(() => { if (reallyPlaying()) close(); }, 500);   // started by itself after all
+    evs.forEach(ev => addEventListener(ev, go, true));
   }
   musicBtn.onclick = () => setPlaying(!playing);
   playSong.onclick = () => setPlaying(!playing);
