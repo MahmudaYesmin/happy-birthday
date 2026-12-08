@@ -7,7 +7,7 @@
 <meta name="description" content="A little love story, made only for Mahmuda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&family=Caveat:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="photos/t/hero.jpg">
 <style>
   :root {
@@ -391,6 +391,151 @@
   .reveal.in > :not(.eyebrow):not(h2):not(.lead) { opacity:1; transform:none; }
 
 
+
+  /* =========== PINTEREST-STYLE INTRO: gingham hero, vinyl, butterflies =========== */
+  .pin { min-height:100vh; position:relative; overflow:hidden; isolation:isolate; color:#3b2a24; }
+  #pinHero { padding:60px 16px 80px;
+    background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(60,80,70,.18)),
+      repeating-linear-gradient(0deg,rgba(150,185,175,.28) 0 26px,transparent 26px 52px),
+      repeating-linear-gradient(90deg,rgba(150,185,175,.28) 0 26px,transparent 26px 52px), #eef4ef; }
+  .ph-board { position:relative; width:min(1100px,96vw); height:min(78vh,660px); margin:0 auto; }
+  .ph-title { position:absolute; left:2%; top:8%; width:66%; z-index:2; font-family:'Pinyon Script',var(--script); color:#3b2a24; line-height:.95; text-align:left; }
+  .ph-l1, .ph-l2 { display:block; clip-path:inset(-30% 100% -30% 0); transition:clip-path 2.6s cubic-bezier(.5,0,.3,1); text-shadow:0 2px 0 rgba(255,255,255,.6); }
+  .ph-l1 { font-size:clamp(3.6rem,10vw,8.4rem); transition-delay:.3s; }
+  .ph-l2 { font-size:clamp(3rem,8vw,6.6rem); margin:-.05em 0 0 22%; transition-delay:2s; }
+  .pin.in .ph-l1, .pin.in .ph-l2 { clip-path:inset(-30% -5% -30% 0); }
+  .bfly { position:absolute; width:34px; z-index:3; animation:wander var(--wd,9s) ease-in-out infinite alternate; animation-delay:var(--wl,0s);
+          opacity:0; transition:opacity 1s var(--wo,2s); }
+  .pin.in .bfly { opacity:1; }
+  .bfly svg { width:100%; display:block; overflow:visible; }
+  .bfly .wl, .bfly .wr { transform-box:fill-box; animation:flap .28s ease-in-out infinite alternate; }
+  .bfly .wl { transform-origin:100% 60%; } .bfly .wr { transform-origin:0 60%; }
+  @keyframes wander { 0% { transform:translate(0,0) rotate(-10deg); } 33% { transform:translate(var(--x1),var(--y1)) rotate(8deg); }
+                      66% { transform:translate(var(--x2),var(--y2)) rotate(-6deg); } 100% { transform:translate(var(--x3),var(--y3)) rotate(12deg); } }
+  .vinyl { position:absolute; right:3%; top:3%; width:clamp(110px,15vw,170px); aspect-ratio:1; border:none; background:none; padding:0; cursor:var(--cp); z-index:4;
+           opacity:0; transform:translateX(60px) rotate(40deg); transition:opacity 1s .6s, transform 1.4s cubic-bezier(.2,1.2,.3,1) .6s; }
+  .pin.in .vinyl { opacity:1; transform:none; }
+  .vrec { position:absolute; inset:0; border-radius:50%; display:block;
+          background:radial-gradient(circle,#111 0 30%,transparent 30.5%), repeating-radial-gradient(circle,#161616 0 2px,#262626 2px 3px), #111;
+          box-shadow:0 14px 30px rgba(0,0,0,.4), inset 0 0 0 3px #0a0a0a; animation:spin 4s linear infinite; animation-play-state:paused; }
+  .vinyl.spin .vrec { animation-play-state:running; }
+  .vrec::after { content:''; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 32% 70%,rgba(255,255,255,.1) 75%,transparent 80%); }
+  .vrec img { position:absolute; left:32%; top:32%; width:36%; height:36%; border-radius:50%; object-fit:cover; border:3px solid #e9c46a; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .vhint { position:absolute; left:50%; bottom:-24px; transform:translateX(-50%); white-space:nowrap; font:600 .95rem 'Caveat',cursive; color:#7a5a4a; }
+  .rainbow { position:absolute; right:4%; top:34%; width:clamp(70px,9vw,110px); z-index:3; opacity:0; transform:scale(.4) rotate(-20deg); transition:all 1s cubic-bezier(.2,1.5,.4,1) 1.4s; }
+  .pin.in .rainbow { opacity:1; transform:rotate(-8deg); }
+  .ph-pol { position:absolute; right:14%; bottom:4%; width:clamp(170px,22vw,250px); margin:0; background:#fff; padding:10px 10px 44px; z-index:3;
+            box-shadow:0 18px 34px rgba(40,30,20,.3); opacity:0; transform:translateY(60px) rotate(12deg); transition:all 1.3s cubic-bezier(.2,1.2,.3,1) 2.4s; }
+  .pin.in .ph-pol { opacity:1; transform:rotate(-4deg); }
+  .ph-pol img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .ph-pol figcaption { position:absolute; left:0; right:0; bottom:8px; text-align:center; font:600 1.35rem 'Caveat',cursive; color:#5a3a30; }
+  .ph-pol::before { content:''; position:absolute; top:-10px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%;
+                    background:radial-gradient(circle at 35% 35%,#ff8fa3,#c9184a); box-shadow:0 3px 4px rgba(0,0,0,.35); }
+  .ph-note { position:absolute; right:-1%; bottom:14%; width:clamp(150px,18vw,210px); z-index:2; padding:16px 16px 18px; background:#fffdf7;
+             box-shadow:0 10px 22px rgba(40,30,20,.18); transform:rotate(5deg); opacity:0; transition:opacity 1s 3.2s; text-align:left;
+             background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(120,150,200,.25) 23px 24px); }
+  .pin.in .ph-note { opacity:1; }
+  .ph-note p { font:400 1.15rem/24px 'Caveat',cursive; color:#4a3a5a; }
+  .ph-dots i { position:absolute; width:5px; height:5px; border-radius:50%; background:#c9184a; opacity:.7; }
+  .ph-down { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); font:600 1.15rem 'Caveat',cursive; color:#5a6a62; background:none; border:none; cursor:var(--cp); animation:nudge 2.2s ease-in-out infinite; }
+  @media (max-width:760px) {
+    .ph-board { height:auto; display:flex; flex-direction:column; align-items:center; gap:18px; padding-top:10px; }
+    .ph-title { position:relative; left:auto; top:auto; width:100%; text-align:center; margin-top:120px; }
+    .ph-l2 { margin-left:0; }
+    .vinyl { top:0; right:50%; margin-right:-60px; width:120px; }
+    .rainbow { top:20px; right:6%; }
+    .ph-pol, .ph-note { position:relative; right:auto; bottom:auto; }
+    .ph-note { width:80%; }
+  }
+
+  /* =========== "How my life changed after you": stickers + a field of growing watercolour flowers =========== */
+  #changed { padding:80px 16px; display:flex; align-items:center; justify-content:center;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), #fbf7f0; }
+  .ch-wrap { position:relative; width:min(1100px,96vw); display:grid; grid-template-columns:1fr 1.25fr; gap:20px; align-items:end; }
+  .ch-head { grid-column:1/-1; text-align:left; font:600 clamp(2.4rem,6vw,4.2rem)/1 'Caveat',cursive; color:#e0707f; margin:0 0 6px 4%; position:relative; z-index:3;
+             clip-path:inset(-20% 100% -20% 0); transition:clip-path 2s cubic-bezier(.5,0,.3,1) .2s; }
+  .pin.in .ch-head { clip-path:inset(-20% -5% -20% 0); }
+  .ch-sub { grid-column:1/-1; text-align:left; margin:0 0 10px 4%; font:400 1.35rem 'Caveat',cursive; color:#7a6a60; opacity:0; transition:opacity 1s 1.6s; }
+  .pin.in .ch-sub { opacity:1; }
+  .ch-left { position:relative; height:min(62vh,520px); }
+  .ch-cut { position:absolute; left:4%; top:6%; width:78%; z-index:3; opacity:0; transform:scale(.6) rotate(-14deg);
+            filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.25));
+            transition:all 1.2s cubic-bezier(.2,1.5,.4,1) .8s; }
+  .pin.in .ch-cut { opacity:1; transform:rotate(-4deg); }
+  .ch-love { position:absolute; left:-4%; bottom:0; width:70%; height:44%; z-index:1; overflow:hidden; padding:10px 14px; background:#efe6d6; transform:rotate(-3deg);
+             font:italic 500 1.05rem/1.05 var(--serif); color:#3b2a24; text-align:left; word-spacing:2px; box-shadow:0 8px 16px rgba(0,0,0,.12);
+             clip-path:polygon(0 4%,8% 0,20% 3%,34% 0,50% 4%,66% 1%,80% 4%,100% 0,98% 50%,100% 100%,0 100%,2% 50%); opacity:0; transition:opacity 1s .4s; }
+  .pin.in .ch-love { opacity:1; }
+  .ch-bq { position:absolute; width:26%; z-index:4; opacity:0; transform:translateY(30px) rotate(10deg); transition:all 1s cubic-bezier(.2,1.4,.4,1); }
+  .ch-bq.a { left:30%; bottom:30%; transition-delay:1.6s; } .ch-bq.b { left:58%; bottom:36%; width:20%; transition-delay:1.9s; }
+  .pin.in .ch-bq { opacity:1; transform:rotate(-6deg); }
+  .field { width:100%; height:min(62vh,520px); overflow:visible; }
+  .field .st { fill:none; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 2.2s ease-out; transition-delay:var(--d); }
+  .field .bl { transform-box:fill-box; transform-origin:50% 50%; transform:scale(0); transition:transform 1.2s cubic-bezier(.2,1.6,.4,1); transition-delay:calc(var(--d) + 1.6s); }
+  .field .lf { transform-box:fill-box; transform-origin:50% 100%; transform:scale(0); transition:transform .8s ease-out; transition-delay:calc(var(--d) + .9s); }
+  .pin.in .field .st { stroke-dashoffset:0; } .pin.in .field .bl, .pin.in .field .lf { transform:scale(1); }
+  @media (max-width:760px) { .ch-wrap { grid-template-columns:1fr; } .ch-left { height:360px; } .field { height:340px; } }
+
+  /* =========== scrapbook: painted wall, lace, old letter, moving film strip =========== */
+  #scrap { padding:70px 16px; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 20% 30%,rgba(255,220,200,.7),transparent 40%), radial-gradient(circle at 80% 70%,rgba(190,215,200,.8),transparent 45%),
+               radial-gradient(circle at 60% 20%,rgba(240,200,210,.6),transparent 40%), linear-gradient(135deg,#d9d2c3,#c9d3c6 50%,#e3cfc6); }
+  .sc-wrap { position:relative; width:min(1080px,96vw); height:min(84vh,700px); }
+  .sc-lace { position:absolute; left:22%; top:2%; width:clamp(90px,12vw,150px); opacity:0; transition:opacity 1.2s .3s; }
+  .pin.in .sc-lace { opacity:.9; }
+  .sc-letter { position:absolute; left:2%; top:16%; width:min(44%,420px); padding:30px 30px 34px; z-index:2; text-align:left; transform:rotate(-3deg) translateX(-40px); opacity:0;
+               background:radial-gradient(ellipse at 30% 20%,#fbf6ea,#efe3cb 70%,#e2d2b0);
+               box-shadow:0 18px 36px rgba(40,30,20,.3), inset 0 0 40px rgba(150,110,60,.25);
+               clip-path:polygon(1% 2%,30% 0,60% 2%,99% 0,100% 40%,98% 70%,100% 99%,60% 98%,30% 100%,0 98%,2% 60%,0 30%); transition:all 1.3s cubic-bezier(.2,1,.3,1) .5s; }
+  .pin.in .sc-letter { opacity:1; transform:rotate(-3deg); }
+  .sc-letter p { font:400 clamp(1.15rem,2.2vw,1.45rem)/1.45 'Caveat',cursive; color:#3d3326; margin-bottom:10px; }
+  .sc-letter .sig { text-align:right; font-weight:600; color:#8e1d3c; }
+  .sc-film { position:absolute; right:4%; top:0; bottom:0; width:clamp(150px,20vw,230px); overflow:hidden; z-index:2; transform:rotate(4deg);
+             background:#141414; padding:0 22px; box-shadow:0 20px 40px rgba(0,0,0,.4); opacity:0; transition:opacity 1.2s .8s; }
+  .pin.in .sc-film { opacity:1; }
+  .sc-film::before, .sc-film::after { content:''; position:absolute; top:0; bottom:0; width:12px; z-index:2;
+             background:repeating-linear-gradient(180deg,transparent 0 8px,#e9e2d4 8px 18px,transparent 18px 26px); }
+  .sc-film::before { left:5px; } .sc-film::after { right:5px; }
+  .sc-track { display:flex; flex-direction:column; gap:12px; padding:12px 0; animation:filmup 26s linear infinite; }
+  .sc-track img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; filter:sepia(.15) saturate(1.05); }
+  @keyframes filmup { to { transform:translateY(-50%); } }
+  .sc-tulips { position:absolute; right:22%; bottom:-2%; width:clamp(120px,16vw,200px); z-index:3; opacity:0; transform:translateY(40px) rotate(-8deg); transition:all 1.2s cubic-bezier(.2,1.3,.4,1) 1.6s; }
+  .pin.in .sc-tulips { opacity:1; transform:rotate(-12deg); }
+  .sc-tag { position:absolute; right:26%; top:4%; z-index:3; padding:10px 16px; background:#fffdf7; transform:rotate(8deg); box-shadow:0 8px 16px rgba(0,0,0,.18);
+            font:600 1.3rem 'Caveat',cursive; color:#8e1d3c; opacity:0; transition:opacity 1s 2s; }
+  .pin.in .sc-tag { opacity:1; }
+  @media (max-width:760px) { .sc-wrap { height:auto; display:flex; flex-direction:column; gap:26px; align-items:center; }
+    .sc-letter, .sc-film, .sc-tulips, .sc-tag, .sc-lace { position:relative; left:auto; right:auto; top:auto; bottom:auto; }
+    .sc-letter { width:92%; } .sc-film { height:380px; width:200px; } .sc-lace { display:none; } }
+
+  /* =========== our journal: an open book whose pages turn =========== */
+  #journal { padding:70px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at 50% 40%,#3a2a24,#1c120e 75%); }
+  .jr-title { font:600 clamp(2rem,5vw,3rem) 'Caveat',cursive; color:#f3e3c3; margin-bottom:24px; }
+  .book { position:relative; width:min(960px,96vw); aspect-ratio:16/10; perspective:2200px; cursor:var(--cp); }
+  .bpage { position:absolute; top:0; bottom:0; width:50%; padding:clamp(16px,3vw,40px); display:flex; flex-direction:column; justify-content:center;
+           background:linear-gradient(90deg,#efe4cf,#f8f0e0 12%,#f8f0e0 88%,#e9dcc2); color:#3b2a24; text-align:left; overflow:hidden; }
+  .bpage.l { left:0; border-radius:8px 0 0 8px; box-shadow:inset -24px 0 30px -18px rgba(60,40,20,.45), -10px 20px 40px rgba(0,0,0,.5); }
+  .bpage.r { right:0; border-radius:0 8px 8px 0; box-shadow:inset 24px 0 30px -18px rgba(60,40,20,.45), 10px 20px 40px rgba(0,0,0,.5); }
+  .bpage .bph { background:#fff; padding:8px 8px 30px; box-shadow:0 10px 20px rgba(0,0,0,.2); transform:rotate(-2deg); height:92%; aspect-ratio:4/5.4; align-self:center; position:relative; }
+  .bpage .bph img { width:100%; height:100%; object-fit:cover; }
+  .bpage .bph span { position:absolute; left:0; right:0; bottom:4px; text-align:center; font:600 1.15rem 'Caveat',cursive; color:#7a5a4a; }
+  .bpage h3 { font:600 clamp(1.7rem,4vw,2.8rem)/1 'Caveat',cursive; color:#8e1d3c; margin-bottom:12px; }
+  .bpage p { font:400 clamp(1.05rem,2.3vw,1.5rem)/1.4 'Caveat',cursive; color:#3d3326; }
+  .bpage .bwhen { margin-top:16px; font:500 .72rem var(--sans); letter-spacing:.3em; text-transform:uppercase; color:#a08a70; }
+  .bflip { position:absolute; top:0; bottom:0; right:0; width:50%; transform-origin:0 50%; transform-style:preserve-3d; z-index:5; pointer-events:none; }
+  .bflip .bpage { left:0; right:auto; width:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .bflip .bpage.back { transform:rotateY(180deg); border-radius:8px 0 0 8px; }
+  .bflip.go { transition:transform 1.1s cubic-bezier(.45,.05,.3,1); transform:rotateY(-180deg); }
+  .bflip.goback { transform:rotateY(-180deg); }
+  .bflip.goback.run { transition:transform 1.1s cubic-bezier(.45,.05,.3,1); transform:rotateY(0); }
+  .bnav { margin-top:22px; display:flex; gap:14px; align-items:center; font:600 1.2rem 'Caveat',cursive; color:#f3e3c3; }
+  .bnav button { font:600 1.2rem 'Caveat',cursive; padding:8px 20px; border-radius:30px; border:1px solid rgba(243,227,195,.5); background:transparent; color:#f3e3c3; cursor:var(--cp); }
+  .bnav button:disabled { opacity:.35; }
+  @media (max-width:640px) { .book { aspect-ratio:auto; height:auto; display:flex; flex-direction:column; perspective:none; }
+    .bpage { position:relative; width:100%; min-height:300px; border-radius:8px !important; } .bpage .bph { height:300px; } .bflip { display:none; } }
+
   /* ---------- opening collage (the very first thing she sees) ---------- */
   #opening { min-height:100vh; padding:70px 16px 120px; color:#5a1530; overflow:hidden; isolation:isolate;
              background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -648,7 +793,7 @@
     *, *::before, *::after { animation:none !important; transition:none !important; }
     .reveal, .reveal > *, .card { opacity:1 !important; transform:none !important; filter:none !important; }
     .balloon, .confp { display:none; }
-    #opening * { opacity:1 !important; transform:none !important; clip-path:none !important; stroke-dashoffset:0 !important; }
+    .pin *, #opening * { opacity:1 !important; transform:none !important; clip-path:none !important; stroke-dashoffset:0 !important; }
   }
 </style>
 </head>
@@ -676,6 +821,23 @@
 <!-- ================= BIRTHDAY ================= -->
 <main id="party" class="hidden">
 
+  <section id="pinHero" class="pin" aria-label="Happy Birthday my love">
+    <div class="ph-board">
+      <div class="ph-title"><span class="ph-l1">Happy Birthday</span><span class="ph-l2">my love</span></div>
+      <div id="phFlies"></div>
+      <button class="vinyl" id="vinyl" aria-label="Play or pause our song"><span class="vrec"><img src="photos/t/her-15.jpg" alt=""></span><span class="vhint">our song ♪</span></button>
+      <svg class="rainbow" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M10 70a50 50 0 0 1 100 0" stroke="#ff6b6b" stroke-width="9" fill="none"/><path d="M19 70a41 41 0 0 1 82 0" stroke="#ffb347" stroke-width="9" fill="none"/>
+        <path d="M28 70a32 32 0 0 1 64 0" stroke="#ffe066" stroke-width="9" fill="none"/><path d="M37 70a23 23 0 0 1 46 0" stroke="#7bd389" stroke-width="9" fill="none"/>
+        <path d="M46 70a14 14 0 0 1 28 0" stroke="#74b9ff" stroke-width="9" fill="none"/>
+        <ellipse cx="14" cy="72" rx="16" ry="9" fill="#fff"/><ellipse cx="106" cy="72" rx="16" ry="9" fill="#fff"/><ellipse cx="24" cy="66" rx="10" ry="8" fill="#fff"/><ellipse cx="96" cy="66" rx="10" ry="8" fill="#fff"/></svg>
+      <figure class="ph-pol"><img src="gallery/g13-2309.jpg" alt="The two of us in the garden"><figcaption>Happy birthday, Mahmuda</figcaption></figure>
+      <div class="ph-note"><p>Twenty-five years of you, and I still smile every time your name lights up my phone.</p></div>
+      <div class="ph-dots" id="phDots"></div>
+    </div>
+    <button class="ph-down" onclick="document.getElementById('opening').scrollIntoView({behavior:'smooth'})">there is more, keep scrolling ⌄</button>
+  </section>
+
   <section id="opening" aria-label="Happy Birthday">
     <h1 class="op-title"><span class="op-happy">Happy</span><span class="op-bday" id="opBday">BIRTHDAY</span></h1>
     <p class="op-wish">On your special day, as you step into twenty-five, may your heart be filled with cherished memories, and may all the love and warmth you give the world come back to you tenfold.</p>
@@ -689,6 +851,41 @@
       <svg class="op-fly" viewBox="0 0 100 80" aria-hidden="true"></svg>
     </div>
     <button class="op-next" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">scroll down ⌄</button>
+  </section>
+
+  <section id="changed" class="pin" aria-label="How my life changed after you">
+    <div class="ch-wrap">
+      <h2 class="ch-head">How my life changed after you</h2>
+      <p class="ch-sub">Before you, days were just days. Since you, even the ordinary ones bloom.</p>
+      <div class="ch-left">
+        <div class="ch-love" id="chLove"></div>
+        <img class="ch-cut" src="photos/cut-us.webp" alt="The two of us" loading="lazy">
+        <svg class="ch-bq a" viewBox="0 0 100 140" aria-hidden="true" id="bqA"></svg>
+        <svg class="ch-bq b" viewBox="0 0 100 140" aria-hidden="true" id="bqB"></svg>
+      </div>
+      <svg class="field" id="field" viewBox="0 0 500 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <section id="scrap" class="pin" aria-label="A little scrapbook">
+    <div class="sc-wrap">
+      <svg class="sc-lace" viewBox="0 0 100 100" aria-hidden="true" id="scLace"></svg>
+      <div class="sc-letter">
+        <p>To my favourite person,</p>
+        <p>Some people walk into your life and quietly change everything. You did that for me in 2023, and I have been grateful every single day since.</p>
+        <p>Thank you for every picture, every long story about your day, every little thing you share with me the moment it happens.</p>
+        <p class="sig">— always yours</p>
+      </div>
+      <div class="sc-tag">our little moments</div>
+      <div class="sc-film"><div class="sc-track" id="scTrack"></div></div>
+      <svg class="sc-tulips" viewBox="0 0 100 140" aria-hidden="true" id="scTulips"></svg>
+    </div>
+  </section>
+
+  <section id="journal" class="pin" aria-label="Our journal">
+    <h2 class="jr-title">Our little journal</h2>
+    <div class="book" id="book"></div>
+    <div class="bnav"><button id="bPrev">‹ back</button><span id="bNum">1 / 5</span><button id="bNext">next page ›</button></div>
   </section>
 
   <section id="top">
@@ -1022,7 +1219,7 @@
     player.classList.remove('hidden');
     burst(200);
     buildScene(); buildCandles(); buildUs(); buildDetails(); buildStory(); buildReasons(); buildMovie(); buildLanterns();
-    buildOpening(); setupReveal(); setupEnvelope(); loadYouTube();
+    buildPinIntro(); buildOpening(); setupReveal(); setupEnvelope(); loadYouTube();
     autoStartSong();
   }
 
@@ -1578,6 +1775,94 @@
   }
 
 
+
+  /* ================= Pinterest-style intro sections ================= */
+  const doodleFly = (c1, c2) => `<svg viewBox="0 0 100 80"><g class="wl"><path d="M50 40C40 10 10 2 4 14C0 26 20 38 48 42Z" fill="${c1}" stroke="#2b2b3a" stroke-width="3"/><path d="M48 44C30 46 14 60 22 72C30 80 44 64 49 48Z" fill="${c2}" stroke="#2b2b3a" stroke-width="3"/></g>
+    <g class="wr"><path d="M50 40C60 10 90 2 96 14C100 26 80 38 52 42Z" fill="${c1}" stroke="#2b2b3a" stroke-width="3"/><path d="M52 44C70 46 86 60 78 72C70 80 56 64 51 48Z" fill="${c2}" stroke="#2b2b3a" stroke-width="3"/></g>
+    <ellipse cx="50" cy="44" rx="2.6" ry="13" fill="#2b2b3a"/><path d="M49 32C46 22 42 18 38 16M51 32C54 22 58 18 62 16" stroke="#2b2b3a" stroke-width="2" fill="none"/></svg>`;
+  const tulips = (cols) => {
+    let h = '<path d="M40 138C44 110 46 90 42 60M50 138C50 108 52 84 56 50M60 138C58 112 62 92 72 66" stroke="#4f7a3a" stroke-width="3" fill="none"/>' +
+            '<path d="M44 110C30 96 26 84 28 74C40 84 44 96 44 110ZM56 104C70 92 76 82 76 70C64 80 58 92 56 104Z" fill="#6a9a4c"/>';
+    [[42, 58, cols[0]], [56, 48, cols[1]], [72, 64, cols[2]]].forEach(([x, y, c]) => {
+      h += `<path d="M${x - 10} ${y}C${x - 12} ${y - 14} ${x - 6} ${y - 22} ${x} ${y - 18}C${x + 6} ${y - 22} ${x + 12} ${y - 14} ${x + 10} ${y}C${x + 6} ${y + 8} ${x - 6} ${y + 8} ${x - 10} ${y}Z" fill="${c}" stroke="rgba(0,0,0,.15)"/>` +
+           `<path d="M${x} ${y - 18}C${x - 3} ${y - 8} ${x - 2} ${y + 2} ${x} ${y + 5}" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>`;
+    });
+    return h + '<path d="M34 120L66 120L60 138L40 138Z" fill="#f2e6d0" stroke="#c9a663"/><path d="M40 124C48 128 54 128 62 124" stroke="#d98ca0" stroke-width="3" fill="none"/>';
+  };
+  function buildPinIntro() {
+    const fl = document.getElementById('phFlies'); if (!fl) return;
+    // little doodle butterflies wandering around the title
+    const BC = [['#9ec5ff', '#d4e6ff'], ['#ffb3c6', '#ffe0e9'], ['#c3aed6', '#eadcf5'], ['#ffd6a5', '#fff0d6']];
+    const spots = [[8, 8], [26, 4], [44, 12], [58, 6], [16, 40], [40, 34], [54, 44], [30, 58], [62, 26]];
+    fl.innerHTML = spots.map(([x, y], i) => {
+      const r = () => (Math.random() * 120 - 60).toFixed(0) + 'px', [c1, c2] = BC[i % BC.length];
+      return `<div class="bfly" style="left:${x}%;top:${y}%;--x1:${r()};--y1:${r()};--x2:${r()};--y2:${r()};--x3:${r()};--y3:${r()};--wd:${(7 + Math.random() * 6).toFixed(1)}s;--wl:-${(Math.random() * 6).toFixed(1)}s;--wo:${(1 + i * .25).toFixed(2)}s;width:${(24 + Math.random() * 16).toFixed(0)}px">${doodleFly(c1, c2)}</div>`;
+    }).join('');
+    phDots.innerHTML = Array.from({ length: 22 }, () => `<i style="left:${(50 + Math.random() * 48).toFixed(1)}%;top:${(55 + Math.random() * 44).toFixed(1)}%"></i>`).join('');
+    chLove.textContent = Array(90).fill('love').join(' ');
+    bqA.innerHTML = tulips(['#ff8fab', '#ffc2d1', '#e5383b']); bqB.innerHTML = tulips(['#ffd166', '#ff9f68', '#ff8fab']);
+    scTulips.innerHTML = tulips(['#f4a6b8', '#e5383b', '#ffc2d1']);
+    let lace = '';
+    for (let k = 0; k < 6; k++) lace += `<path d="M2 ${10 + k * 15}C${20 + k * 6} ${10 + k * 15} ${10 + k * 15} ${20 + k * 6} ${10 + k * 15} 2" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/>`;
+    for (let k = 0; k < 8; k++) lace += `<circle cx="${8 + k * 11}" cy="${8 + (k % 2) * 4}" r="2.4" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="${8 + (k % 2) * 4}" cy="${8 + k * 11}" r="2.4" fill="none" stroke="#fff" stroke-width="1.2"/>`;
+    scLace.innerHTML = lace + '<path d="M30 30C40 20 55 22 56 34C57 46 42 48 38 40C35 33 44 30 46 35" stroke="#fff" stroke-width="1.6" fill="none"/>';
+    // moving film strip: photos repeated so the loop is seamless
+    const FILM = ['g02-2305', 'g12-2309', 'g21-2402', 'g34-2408', 'g45-2501', 'g50-2504', 'g31-2405', 'g05-2306'];
+    scTrack.innerHTML = [...FILM, ...FILM].map(n => `<img src="${thumb(n)}" alt="" loading="lazy" decoding="async">`).join('');
+    // a field of watercolour flowers that grows each time you arrive
+    const fd = document.getElementById('field');
+    const FC = ['#ff5d8f', '#ff9a3c', '#ffd23f', '#e63946', '#ff8fab', '#c77dff', '#ff6f59', '#f15bb5'];
+    let f = `<defs><filter id="wc" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`;
+    for (let i = 0; i < 38; i++) {
+      const x = 12 + Math.random() * 476, hgt = 150 + Math.random() * 230, top = 420 - hgt, bend = (Math.random() - .5) * 50, d = (i * .07 + Math.random() * .4).toFixed(2);
+      const g = ['#4f7a3a', '#5c8a44', '#6a9a4c'][i % 3], lx = (x + bend / 4).toFixed(0), ly = (420 - hgt * .35).toFixed(0);
+      f += `<path class="st" pathLength="1" d="M${x.toFixed(0)} 420Q${(x + bend).toFixed(0)} ${(420 - hgt / 2).toFixed(0)} ${(x + bend / 2).toFixed(0)} ${top.toFixed(0)}" stroke="${g}" stroke-width="${(1.4 + Math.random()).toFixed(1)}" style="--d:${d}s"/>`;
+      if (i % 2) f += `<ellipse class="lf" cx="${lx}" cy="${ly}" rx="3" ry="9" fill="${g}" transform="rotate(${i % 4 > 1 ? 30 : -30} ${lx} ${ly})" style="--d:${d}s"/>`;
+      const c = FC[i % FC.length], bx = (x + bend / 2).toFixed(0), by = top.toFixed(0), r = 8 + Math.random() * 9;
+      f += `<g class="bl" style="--d:${d}s"><circle cx="${bx}" cy="${by}" r="${(r * 1.25).toFixed(1)}" fill="${c}" opacity=".35" filter="url(#wc)"/>` +
+           `<circle cx="${bx}" cy="${by}" r="${r.toFixed(1)}" fill="${c}" opacity=".75" filter="url(#wc)"/><circle cx="${bx}" cy="${by}" r="${(r * .35).toFixed(1)}" fill="#fff3b0" opacity=".8"/></g>`;
+    }
+    fd.innerHTML = f;
+    const pins = document.querySelectorAll('.pin');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .12 });
+      pins.forEach(p => io.observe(p));
+    } else pins.forEach(p => p.classList.add('in'));
+    buildJournal();
+  }
+  // our journal: real photos and dates from our story
+  const JOURNAL = [
+    { img: 'gallery/g00-2305.jpg', cap: 'May 2023', h: 'Where it all began', t: 'Our very first picture together. Looking back, this is where my favourite story started.' },
+    { img: 'gallery/g13-2309.jpg', cap: 'September 2023', h: 'You in red, and me', t: 'A garden, a red saree and your smile. I still go back to this picture more often than I will admit.' },
+    { img: 'gallery/g24-2403.jpg', cap: 'March 2024', h: 'Closer every day', t: 'Every new picture with you quietly becomes my new favourite.' },
+    { img: 'gallery/g43-2412.jpg', cap: 'December 2024', h: 'Still my favourite person', t: 'Seasons changed, and the one thing that stayed the same was how happy you make me.' },
+    { img: 'photos/us-4.jpg', cap: 'Now', h: 'Happy 25th, my love', t: 'Here is to every chapter we have not written yet. I want to write all of them with you.' }];
+  function buildJournal() {
+    const bk = document.getElementById('book'); let k = 0, busy = false;
+    const left = (j, extra = '') => `<div class="bpage l${extra}"><div class="bph"><img src="${j.img}" alt="${j.cap}" loading="lazy"><span>${j.cap}</span></div></div>`;
+    const right = (j, extra = '') => `<div class="bpage r${extra}"><h3>${j.h}</h3><p>${j.t}</p><div class="bwhen">${j.cap}</div></div>`;
+    const draw = () => { bk.innerHTML = left(JOURNAL[k]) + right(JOURNAL[k]); bNum.textContent = `${k + 1} / ${JOURNAL.length}`; bPrev.disabled = k === 0; bNext.disabled = k === JOURNAL.length - 1; };
+    const turn = dir => {
+      const nk = k + dir; if (busy || nk < 0 || nk >= JOURNAL.length) return;
+      if (reduceMotion || innerWidth <= 640) { k = nk; draw(); return; }
+      busy = true;
+      const a = JOURNAL[k], b = JOURNAL[nk], fl = document.createElement('div');
+      if (dir > 0) {   // the right page lifts and turns over to the left, revealing the next spread underneath
+        bk.innerHTML = left(a) + right(b);
+        fl.className = 'bflip'; fl.innerHTML = right(a, ' front') + left(b, ' back');
+        bk.appendChild(fl); requestAnimationFrame(() => requestAnimationFrame(() => fl.classList.add('go')));
+      } else {         // the left page turns back over to the right
+        bk.innerHTML = left(b) + right(a);
+        fl.className = 'bflip goback'; fl.innerHTML = right(b, ' front') + left(a, ' back');
+        bk.appendChild(fl); requestAnimationFrame(() => requestAnimationFrame(() => fl.classList.add('run')));
+      }
+      setTimeout(() => { k = nk; draw(); busy = false; }, 1150);
+    };
+    bNext.onclick = () => turn(1); bPrev.onclick = () => turn(-1);
+    bk.onclick = e => { const r = bk.getBoundingClientRect(); turn(e.clientX - r.left > r.width / 2 ? 1 : -1); };
+    draw();
+  }
+
   /* ================= opening collage: flowers, growing stems, butterfly, letters ================= */
   function petalFlower(kind, c1, c2, id) {
     // kind 'h' = hibiscus (5 broad petals), 'l' = lily (6 pointed petals with spots)
@@ -1860,6 +2145,8 @@
   }
   musicBtn.onclick = () => setPlaying(!playing);
   playSong.onclick = () => setPlaying(!playing);
+  vinyl.onclick = () => setPlaying(!playing);
+  setInterval(() => { try { vinyl.classList.toggle('spin', reallyPlaying()); } catch (e) {} }, 700);
 
   /* ================= ambient effects (kept light) ================= */
   if (!reduceMotion) {
