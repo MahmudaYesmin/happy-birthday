@@ -440,7 +440,7 @@
   .ab-note::before { content:''; position:absolute; left:10px; right:10px; top:6px; height:12px;
                      background:radial-gradient(circle,#e8a7b8 3px,transparent 3.5px) 0 0/18px 12px repeat-x; }
   .ab-note .bow { position:absolute; right:-14px; top:-22px; width:52px; }
-  .ab-cam { position:absolute; left:-18px; bottom:6px; width:72px; z-index:3; transform:rotate(-12deg); }
+  .ab-cam { position:absolute; left:-46px; bottom:-14px; width:64px; z-index:3; transform:rotate(-12deg); }
   .ab-hint { text-align:center; margin-top:22px; font:600 1.2rem 'Caveat',cursive; color:#b84d6c; position:relative; z-index:2; }
   @media (max-width:820px) {
     .ab-body { grid-template-columns:1fr 1fr; }
@@ -450,7 +450,7 @@
     .ab-col.r .ab-tx { clip-path:inset(-20% 100% -40% 0); }
     .ab-made { position:relative; right:auto; top:auto; text-align:center; margin-bottom:6px; }
     .ab-about { transform:none; }
-    .ab-bf { --bw:58px; }
+    .ab-it { --bw:64px !important; }
   }
 
   /* =========== PINTEREST-STYLE INTRO: gingham hero, vinyl, butterflies =========== */
@@ -1793,7 +1793,7 @@
       ['#fde4ea', '#c2185b', "'Jost',sans-serif", 500], ['#ffc2d1', '#7a1f3d', "Georgia,serif", 700]];
     const item = (r, i) => {
       const [c1, c2] = BF_COLS[i % BF_COLS.length], fx = (Math.random() * 260 - 130).toFixed(0) + 'px', fr = (Math.random() * 50 - 25).toFixed(0) + 'deg';
-      return `<li class="ab-it" tabindex="0" role="button" aria-label="Butterfly ${i + 1}: tap to reveal" style="--fx:${fx};--fr:${fr};--bd:-${(Math.random() * 2).toFixed(1)}s;--bw:${62 + (i % 3) * 8}px">
+      return `<li class="ab-it" tabindex="0" role="button" aria-label="Butterfly ${i + 1}: tap to reveal" style="--fx:${fx};--fr:${fr};--bd:-${(Math.random() * 2).toFixed(1)}s;--bw:${80 + (i % 3) * 10}px">
         <span class="ab-ic"><svg viewBox="0 0 40 40">${ICONS[i % ICONS.length]}</svg></span><span class="ab-tx">${r}</span><span class="ab-bf">${bigFly(c1, c2, i)}</span></li>`;
     };
     const half = Math.ceil(n / 2);
