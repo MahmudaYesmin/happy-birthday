@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy 25th Birthday, Mahmuda</title>
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="description" content="A little love story, made only for Mahmuda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -974,7 +975,6 @@
 
   /* ---------- the letter: a black flap card on linen ---------- */
   #letterSection { background:#e4d6c2 url(photos/art/linen.webp) 0 0/900px; padding:130px 16px 210px; overflow:hidden; color:#4a2a20; }
-  #letterSection::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:190px; z-index:-1; background:linear-gradient(rgba(36,7,16,0),rgba(36,7,16,.5) 55%,#24070f) !important; opacity:1 !important; transform:none !important; }
   #letterSection > .eyebrow { color:#8a4a35; } #letterSection > h2.script { color:#6e1a33; margin-bottom:26px; }
   .tf-side { position:absolute; width:clamp(150px,20vw,270px); z-index:-1; pointer-events:none; }
   .tf-side.a { left:-34px; top:150px; rotate:-24deg; } .tf-side.b { right:-34px; bottom:150px; rotate:158deg; }
@@ -1038,6 +1038,37 @@
   @media (max-width:900px) { .gd-name { font-size:calc(var(--h)*.42); top:5%; }
     #words canvas { height:88svh; } #words::after { top:76svh; height:calc(12svh + 1px); } .w-love { top:38svh; } #words .w-hint { top:82svh; } }
   @media (max-width:760px) { .yr-title em { font-size:4.1rem; } }
+
+  /* mouse */
+  .ms { position:relative; width:var(--ms,92px); aspect-ratio:72/70; pointer-events:none; }
+  .ms > img, .ms .mf, .ms .mf img { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .ms .mf { transform-origin:68.3% 55.1%; will-change:transform; animation:msway var(--d) ease-in-out var(--e) infinite alternate paused; }
+  .ms .mb { transform-origin:45% 92%; animation:mbreath 3.4s ease-in-out infinite alternate paused; }
+  .ms .mp { position:absolute; left:var(--l); top:var(--t); width:8.5%; opacity:0; animation:mfall var(--d) linear var(--e) infinite paused; } .ms .mp img { width:100%; display:block; }
+  .ms.on .mf, .ms.on .mp, .ms.on .mb { animation-play-state:running; }
+  @keyframes msway { from { transform:rotate(-7deg); } to { transform:rotate(8deg); } }
+  @keyframes mbreath { from { transform:scale(1,1); } to { transform:scale(1.015,.978); } }
+  @keyframes mfall { 0% { transform:translate3d(0,0,0) rotate(0); opacity:0; } 8% { opacity:1; } 30% { transform:translate3d(180%,230%,0) rotate(80deg); } 55% { transform:translate3d(60%,470%,0) rotate(170deg); } 80% { transform:translate3d(260%,700%,0) rotate(260deg); opacity:1; } 100% { transform:translate3d(170%,900%,0) rotate(340deg); opacity:0; } }
+  .bridge .ms { position:absolute; left:50%; top:-48px; margin-left:-46px; } .bridge.low .ms { top:-14px; } .bridge span { top:62px; } .bridge.low span { top:86px; } .bridge i { top:-92px; height:44px; } .bridge.low i { top:-40px; height:30px; }
+  .gate .ms { --ms:min(62vw,300px,38vh); margin:0 auto 10px; }
+  /* her, filled with her own photos */
+  #her { min-height:0; padding:clamp(90px,12vw,170px) 0; background:#f3efe5; }
+  .hr-art { display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(transparent,#000 5%,#000 93%,transparent); mask-image:linear-gradient(transparent,#000 5%,#000 93%,transparent); opacity:0; transform:scale(1.045); transition:opacity 1.6s ease, transform 2.6s cubic-bezier(.2,.7,.2,1); }
+  #her.in .hr-art { opacity:1; transform:none; } #her .melt { height:clamp(110px,15vw,210px); }
+  /* funny wishes stuck all around the cartoon */
+  .gf { z-index:2; }
+  .wz { position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .wn { position:absolute; left:var(--x); top:var(--y); width:clamp(150px,14.2vw,226px); padding:15px 14px 13px; font:600 clamp(1.12rem,1.45vw,1.5rem)/1.12 'Caveat',cursive; color:#5a2433; background:var(--c); border-radius:3px 14px 4px 12px; box-shadow:0 8px 18px rgba(150,60,80,.2); opacity:0; transform:rotate(var(--r)) scale(.3); transition:opacity .4s var(--q), transform .7s cubic-bezier(.3,1.7,.5,1) var(--q); }
+  .wn::before { content:''; position:absolute; left:50%; top:-9px; width:46px; height:17px; margin-left:-23px; background:rgba(255,255,255,.62); box-shadow:0 1px 3px rgba(120,60,70,.18); transform:rotate(-3deg); }
+  .nw.in .wn { opacity:1; transform:rotate(var(--r)) scale(1); }
+  .wn b { display:block; font-size:1.5em; line-height:1; }
+  @media (max-width:1080px) { #giftPage { padding-left:10px; padding-right:10px; } .wz { position:relative; inset:auto; display:grid; grid-template-columns:repeat(2,1fr); gap:15px 10px; margin:0 auto 30px; max-width:620px; } .wn { position:relative; left:auto; top:auto; width:auto; font-size:1.18rem; } .wz.dn { margin:32px auto 0; } }
+  /* the very last page */
+  #fightPage { padding:150px 16px 230px; background:radial-gradient(circle,rgba(255,255,255,.5) 5px,transparent 6px) 0 0/76px 76px, radial-gradient(circle,rgba(255,255,255,.5) 5px,transparent 6px) 38px 38px/76px 76px, #ffd9dc; }
+  #fightPage::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:190px; z-index:-1; background:linear-gradient(rgba(36,7,16,0),rgba(36,7,16,.5) 55%,#24070f); }
+  #fightPage .gf { transform:rotate(1.2deg); }
+  .reveal > .melt { opacity:1 !important; transform:none !important; transition:none !important; }   /* the blend is always there, however fast she scrolls */
+  .ytb { position:relative; width:120px; height:68px; } .ytb > * { position:absolute; inset:0; } @media (max-width:520px) { .ytb { width:88px; height:50px; } }
 
   /* ---------- pages melting into one another ---------- */
   .melt { position:absolute; left:0; right:0; height:clamp(150px,30vh,300px); z-index:-1; pointer-events:none; }
@@ -1271,6 +1302,10 @@
     </div>
   </section>
 
+  <section id="her" class="nw" aria-label="Mridu, same girl, different shades">
+    <picture><source media="(max-width:760px)" srcset="photos/art/her-tall.webp" width="1080" height="1920"><img class="hr-art" src="photos/art/her-wide.webp" width="1920" height="1080" alt="A collage of Mridu: her outline filled with little photos of her, with the words same girl, different shades" loading="lazy"></picture>
+  </section>
+
   <section class="reveal">
     <p class="eyebrow">Chapter six</p>
     <h2 class="script">Things I love about you</h2>
@@ -1337,8 +1372,9 @@
   <section id="giftPage" class="nw" aria-label="A funny little gift">
     <h2 class="gf-t">Here is a gift for you</h2>
     <p class="gf-s">I picked it very, very carefully…</p>
+    <div class="wz" id="wishL" aria-label="Funny birthday wishes"></div>
     <div class="gf" id="gf">
-      <video id="giftVid" src="gift.mp4" poster="photos/gift-poster.webp" preload="none" playsinline aria-label="A twenty second cartoon"></video>
+      <video id="giftVid" src="gift.mp4" poster="photos/gift-poster.webp" preload="none" playsinline aria-label="A short funny cartoon"></video>
       <button class="gf-play" id="giftPlay"><i>open it</i></button>
       <p class="gf-cap" id="giftCap">to Mridu, handle with care</p>
     </div>
@@ -1380,10 +1416,21 @@
     </div>
     <p class="hint" id="envHint">tap the heart to open it</p>
   </section>
+
+  <section id="fightPage" class="nw" aria-label="One very last thing">
+    <h2 class="gf-t">One very last thing…</h2>
+    <p class="gf-s">what happens when I do not reply on time</p>
+    <div class="gf" id="ff">
+      <video id="fightVid" src="fight.mp4" poster="photos/fight-poster.webp" preload="none" playsinline aria-label="A funny cartoon about the two of us that ends with I love you"></video>
+      <button class="gf-play" id="fightPlay"><i>watch it</i></button>
+      <p class="gf-cap" id="fightCap">no slippers were harmed</p>
+    </div>
+  </section>
+
 </main>
 
 <div class="player hidden" id="player">
-  <div id="yt"></div>
+  <div class="ytb"><div id="yt"></div></div>
   <div><b>Perfect</b><span id="songSub">Ed Sheeran</span></div>
   <button id="musicBtn" aria-label="Play or pause our song">▶</button>
 </div>
@@ -2297,13 +2344,13 @@
       ['#changed', '#ead9cf', 'so I kept every little piece', '#8e4a55', ''], ['#scrap', '#7d5049', 'and wrote it all down for us', '#f3e3c3', ''],
       ['#journal', '#7d5a50', 'look how the years went by', '#8a4a3c', ''], ['#years', '#5a2430', 'which brings me to today', '#f6dcb4', '']];
     const po = document.getElementById('poster');
-    if (po) J.push([po.previousElementSibling, '#360c33', '', '#e6c98f', ''], [po, '#33294a', '', '#e6c98f', ''], ['#garden', '#3c2a36', '', '#ffe3bd', ''], ['#storySection', '#8a4452', 'one more little surprise', '#ffe3d8', ''], ['#giftPage', '#ecd3c0', 'and now, the letter', '#8a4a35', 'low']);
+    if (po) J.push([po.previousElementSibling, '#360c33', '', '#e6c98f', ''], [po, '#33294a', '', '#e6c98f', ''], ['#garden', '#3c2a36', '', '#ffe3bd', ''], ['#storySection', '#8a4452', 'one more little surprise', '#ffe3d8', ''], ['#giftPage', '#ecd3c0', 'and now, the letter', '#8a4a35', 'low'], ['#letterSection', '#f0d2c8', 'wait, there is one more', '#8a3a48', 'low'], [her.previousElementSibling, '#8f7a76', 'the many shades of you', '#fff1e4', ''], ['#her', '#8f7a76', 'and all that I love in you', '#fff1e4', '']);
     const done = new Set();
     const fade = (hex, dir) => { const n = parseInt(hex.slice(1), 16), c = `${n >> 16},${n >> 8 & 255},${n & 255}`;
       return `linear-gradient(to ${dir},` + [[1, 0], [.94, 12], [.8, 26], [.58, 42], [.34, 60], [.14, 78], [0, 100]].map(([a, x]) => `rgba(${c},${a}) ${x}%`).join(',') + ')'; };
     const melt = (sec, side, col) => { const m = document.createElement('div'); m.className = 'melt ' + side; m.style.background = fade(col, side === 't' ? 'bottom' : 'top'); sec.insertBefore(m, sec.firstChild); };
     const bridge = (sec, txt, col, cls) => { const b = document.createElement('div'); b.className = 'bridge ' + cls; b.style.color = col;
-      b.innerHTML = `<i></i><svg viewBox="-12 -12 24 24" aria-hidden="true">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-5.4" rx="3.6" ry="5.4" transform="rotate(${a})" fill="#eda3b8" stroke="#fff6ef" stroke-width=".5"/>`).join('')}<circle r="2.6" fill="#f2c14e"/></svg>${txt ? `<span>${txt}</span>` : ''}`;
+      b.innerHTML = `<i></i>${MOUSE(4)}${txt ? `<span>${txt}</span>` : ''}`;
       sec.after(b); };
     J.forEach(([a, col, txt, tc, cls]) => {
       const A = typeof a === 'string' ? document.querySelector(a) : a, B = A && A.nextElementSibling; if (!B) return;
@@ -2311,7 +2358,7 @@
       A._next = [txt, tc, cls];
     });
     const secs = [...document.querySelectorAll('main#party > section')];
-    secs.slice(0, -1).forEach(x => bridge(x, ...(x._next || ['', '#e6c98f', ''])));
+    secs.slice(0, -1).forEach(x => bridge(x, ...(x._next || ['', '#e6c98f', '']))); wakeMice();
   }
 
   /* ================= first page: "Happy Birthday" in 60 languages becomes her ================= */
@@ -2621,13 +2668,73 @@
   }
   const falling = (sec, img, n, a, b) => { if (!reduceMotion) sec.insertAdjacentHTML('beforeend', Array.from({ length:innerWidth < 760 ? n * .6 | 0 : n }, (_, i) => { const r = Math.random, d = 11 + r() * 9;
     return `<i class="fall" style="--l:${(i + r()) / n * 100}%;--w:${(a + r() * (b - a)).toFixed(0)}px;--d:${d.toFixed(1)}s;--e:-${(r() * d).toFixed(1)}s;--x:${(r() * 160 - 80).toFixed(0)}px;--r:${(r() * 500 - 250).toFixed(0)}deg"><img src="photos/art/${img}.webp" alt=""></i>`; }).join('')); };
-  function setupGift() {
+  // the mouse with her gift: flowers sway on their stems and let a petal go now and then
+  const MOUSE = (n = 5) => `<div class="ms"><img class="mb" src="photos/art/mouse.webp" alt="">${[0, 1, 2].map(k => `<div class="mf" style="--d:${[2.9, 3.6, 3.2][k]}s;--e:-${[.4, 1.7, 2.6][k]}s"><img src="photos/art/mflower${k}.webp" alt=""></div>`).join('')}<img src="photos/art/mouse-hand.webp" alt="">${Array.from({ length:n }, (_, i) => `<div class="mp" style="--l:${[60, 76, 88, 68, 82][i % 5]}%;--t:${[14, 10, 22, 6, 18][i % 5]}%;--d:${(6.5 + i * .8).toFixed(1)}s;--e:-${(i * 2.3).toFixed(1)}s"><img src="photos/art/mpetal.webp" alt=""></div>`).join('')}</div>`;
+  const wakeMice = () => { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting && !reduceMotion))); document.querySelectorAll('.ms').forEach(x => io.observe(x)); };
+  function setupVid(vid, box, btn, cap, end) {
     let mine = false; const back = () => { if (mine) { mine = false; setPlaying(true); } };   // our song waits while the cartoon talks, then comes back
-    giftPlay.onclick = () => { if (!giftVid.paused) { giftVid.pause(); return; } giftVid.play(); };
-    giftVid.onplay = () => { gf.classList.add('playing'); if (playing) { mine = true; setPlaying(false); } };
-    giftVid.onpause = () => { if (!giftVid.ended) { gf.classList.remove('playing'); giftPlay.firstChild.textContent = 'keep watching'; back(); } };
-    giftVid.onended = () => { gf.classList.remove('playing'); giftPlay.firstChild.textContent = '↻ once more'; giftCap.textContent = 'use it wisely, genius'; burst(90); back(); };
-    new IntersectionObserver(es => { if (!es[0].isIntersecting && !giftVid.paused) giftVid.pause(); }, { threshold:.05 }).observe(gf);
+    btn.onclick = () => { if (!vid.paused) { vid.pause(); return; } vid.play(); };
+    vid.onplay = () => { box.classList.add('playing'); if (playing) { mine = true; setPlaying(false); } };
+    vid.onpause = () => { if (!vid.ended) { box.classList.remove('playing'); btn.firstChild.textContent = 'keep watching'; back(); } };
+    vid.onended = () => { box.classList.remove('playing'); btn.firstChild.textContent = '↻ once more'; cap.textContent = end; burst(90); back(); };
+    new IntersectionObserver(es => { if (!es[0].isIntersecting && !vid.paused) vid.pause(); }, { threshold:.05 }).observe(box);
+  }
+  function setupGift() {
+    setupVid(giftVid, gf, giftPlay, giftCap, 'use it wisely, genius'); setupVid(fightVid, ff, fightPlay, fightCap, 'he survived. barely. he still loves you ♥');
+    const W = ['<b>Level 25 unlocked!</b> new power: being right', 'Cake has 0 calories today. Trust me, I checked', 'Free coupon: win 1 fight without shouting', 'You are not old. You are limited edition', 'May your phone always be at 100% and your anger at 2%',
+      'Warning: too much cuteness in this area', 'May every cat in Dhaka say happy birthday to you', 'Eat first. Be angry at me later', 'Wishing you unlimited fuchka with extra tok', '1 year wiser… loading 3%',
+      'Today’s rule: Mridu is right. Same as every day', 'I got you a gift. Please do not check the price', 'May your eyeliner match on the first try', 'Smile! Your free boyfriend subscription is renewed', 'Happy birthday to my favourite headache', 'No refund on this boyfriend. Sorry'];
+    const C = ['#fff3b0', '#ffd0dc', '#cfeaff', '#d9f5d0', '#e8dbff', '#ffe0c2'], pos = [[1.5, 5], [15.6, 23], [2.5, 25], [16.4, 43], [1.2, 46], [15.8, 63], [2.2, 67], [16, 82], [69.5, 23], [84, 5], [68.8, 43], [83.6, 25], [69.4, 63], [84.2, 46], [69, 82], [83.4, 67]];
+    const note = (w, i) => `<p class="wn" style="--x:${pos[i][0]}%;--y:${pos[i][1]}%;--c:${C[(i * 5 + (i >> 2)) % 6]};--r:${[-5, 4, 3, -4, -2, 6, 5, -6][i % 8]}deg;--q:${(.25 + (i * 7 % 16) * .16).toFixed(2)}s">${w}</p>`;
+    const small = innerWidth <= 1080; wishL.innerHTML = W.slice(0, small ? 6 : 16).map(note).join('');
+    if (small) gf.insertAdjacentHTML('afterend', `<div class="wz dn">${W.slice(6).map((w, i) => note(w, i + 6)).join('')}</div>`);
+  }
+  // one song for each part of the page. The old one fades out, the next one fades in.
+  const SONGS = {
+    en:{ ids:['2Vv-BfVoq4g'], from:35, name:'Perfect', by:'Ed Sheeran' },
+    bn:{ ids:['BEpxfZOl9x0', 'iLu7P3iEgtQ', 'TkPmR2XrO2o'], from:0, name:'Tomar Amar', by:'Tahsan' },
+    hi:{ ids:['hVCYwwFwGEE', 'nLPWWgi44-E'], from:188, to:210, name:'Duniyaa', by:'Luka Chuppi' } };
+  let song = 'en', vol = 100, volT = 0, swapping = false, nx = null, nxK = '', nxOn = false; const spotAt = {};
+  const ONE = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   // iPhones allow only the player she already tapped
+  const vset = (p, v) => { try { p.setVolume(Math.round(v)); } catch (e) {} }, setVol = v => { vol = v; vset(yt, v); };
+  const label = k => { player.querySelector('b').textContent = SONGS[k].name; songSub.textContent = SONGS[k].by; };
+  function fadeTo(to, ms, then) {
+    clearInterval(volT); const a = vol, t0 = performance.now();
+    volT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); setVol(a + (to - a) * k * k * (3 - 2 * k)); if (k === 1) { clearInterval(volT); then && then(); } }, 50);
+  }
+  function songHere() {   // which song belongs to the page in the middle of the screen (the last one gets a head start)
+    const top = q => q.getBoundingClientRect().top / innerHeight;
+    return top(giftPage) < 1.2 ? 'hi' : top(us.closest('section')) < .5 ? 'bn' : 'en';
+  }
+  const dropNext = () => { if (nx) { const n = nx; nx = null; nxK = ''; try { n.destroy(); } catch (e) {} } player.querySelectorAll('.nxt').forEach(x => x.remove()); };
+  const startAt = k => spotAt[k] ?? SONGS[k].from, keep = () => { spotAt[song] = SONGS[song].to ? undefined : yt.getCurrentTime(); };
+  function changeSong(k) {
+    if (ONE) { swapping = true; keep(); fadeTo(0, 1800, () => { swapping = false; if (!playing) return; song = k; label(k); nxOn = false; yt.loadVideoById({ videoId:SONGS[k].ids[0], startSeconds:startAt(k) }); }); return; }
+    dropNext(); nxK = k; const d = document.createElement('div'); d.className = 'nxt'; player.querySelector('.ytb').appendChild(d);
+    const me = nx = new YT.Player(d, { videoId:SONGS[k].ids[0], playerVars:{ controls:0, rel:0, playsinline:1, start:Math.floor(startAt(k)), autoplay:1 }, events:{
+      onReady:() => { if (me !== nx) return; vset(me, 0); if (playing) me.playVideo(); },
+      onError:() => { if (me === nx) { SONGS[k].ids.shift(); dropNext(); } else if (me === yt) songError(); },
+      onStateChange:e => { if (me === yt) return songState(e); if (me === nx && e.data === 1 && playing) crossOver(); } } });
+  }
+  function crossOver() {   // both play for a moment: one goes down slowly while the other comes up
+    const old = yt, a = vol, t0 = performance.now(); clearInterval(volT); swapping = true; keep(); song = nxK; yt = nx; nx = null; nxK = ''; vol = 0; label(song);
+    const fr = yt.getIframe(); fr.classList.remove('nxt');
+    volT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / 3200), q = k * k * (3 - 2 * k); vset(old, a * (1 - q)); setVol(100 * q);
+      if (k === 1) { clearInterval(volT); swapping = false; try { old.destroy(); } catch (e) {} player.querySelectorAll('.ytb > *').forEach(x => x !== yt.getIframe() && x !== nx?.getIframe?.() && x.remove()); if (!playing) yt.pauseVideo(); } }, 50);
+  }
+  let wantK = 'en', wantN = 0;
+  setInterval(() => {
+    if (!ytReady || useBox || !playing || document.hidden || swapping) return;
+    const k = songHere(); if (k === wantK) wantN++; else { wantK = k; wantN = 0; }
+    if (nx && k !== nxK && wantN >= 2) dropNext();
+    if (!nx && k !== song && wantN >= 2 && SONGS[k].ids.length) { changeSong(k); return; }
+    if (yt.getPlayerState() !== 1) return;
+    const s = SONGS[song], end = s.to || (yt.getDuration() || 1e9) - 3, at = yt.getCurrentTime();   // near the end: down slowly, back to the start, up slowly
+    if (at > end - 2.2 && at < end + 40) { swapping = true; fadeTo(0, 2000, () => { swapping = false; if (playing) { yt.seekTo(s.from, true); fadeTo(100, 2600); } }); }
+  }, 400);
+  function songState(e) { if (e.data === 1 && !nxOn) { nxOn = true; if (ONE) fadeTo(100, 2600); } if (e.data === 0 && playing && !swapping) { yt.seekTo(SONGS[song].from, true); yt.playVideo(); setVol(0); fadeTo(100, 2600); } }
+  function songError() {   // this copy cannot be played here: try the next copy; if none is left go back to the first song
+    const s = SONGS[song]; s.ids.shift(); if (s.ids.length) return yt.loadVideoById({ videoId:s.ids[0], startSeconds:s.from }); if (song === 'en') return switchToBox(); song = 'en'; label('en'); yt.loadVideoById({ videoId:SONGS.en.ids[0], startSeconds:SONGS.en.from });
   }
   function setupCard() {
     const first = new Date(2027, 0, 1).getDay();
@@ -2647,7 +2754,9 @@
     addEventListener('resize', () => { if (tf.classList.contains('open')) tf.style.height = wide() ? Math.max(need(), 1180) + 'px' : ''; });
   }
   function buildNewPages() {
-    buildYears(); buildGarden(); setupGift(); setupCard(); falling(years, 'blossom', 14, 14, 30); falling(garden, 'petal', 12, 22, 62);
+    buildYears(); buildGarden(); setupGift(); setupCard(); falling(years, 'blossom', 14, 14, 30); falling(garden, 'petal', 12, 22, 62); falling(fightPage, 'petal', 9, 18, 40); falling(her, 'petal', 8, 18, 40);
+    her.insertAdjacentHTML('beforeend', [[88, 33, 70], [57, 7, 46]].map(([x, y, w], i) => `<div class="bfly" style="left:${x}%;top:${y}%;width:${w}px;--x1:-40px;--y1:30px;--x2:30px;--y2:-34px;--x3:-26px;--y3:-18px;--wd:${11 + i * 3}s;--wl:-${i * 2}s">${bigFly('#1f9a9a', '#8fe0de', 'hr' + i)}</div>`).join(''));
+    gate.querySelector('.gh').outerHTML = MOUSE(5);
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold:.12 });
     document.querySelectorAll('.nw').forEach(x => io.observe(x));
   }
@@ -2758,10 +2867,8 @@
         playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, start: SONG_START, autoplay: 1 },
         events: {
           onReady: () => { ytReady = true; if (wantPlay) setPlaying(true); },
-          onError: () => switchToBox(),
-          onStateChange: e => {
-            if (e.data === YT.PlayerState.ENDED) { yt.seekTo(SONG_START, true); if (playing) yt.playVideo(); }
-          }
+          onError: songError,
+          onStateChange: songState
         }
       });
     };
@@ -2773,7 +2880,7 @@
   function switchToBox() {
     if (useBox) return;
     useBox = true;
-    const y = document.getElementById('yt') || player.querySelector('iframe'); if (y) y.style.display = 'none';
+    const y = player.querySelector('.ytb'); if (y) y.style.display = 'none';
     player.querySelector('b').textContent = 'Happy Birthday';
     songSub.textContent = 'music box';
     if (playing) MusicBox.start();
@@ -2782,8 +2889,8 @@
     playing = on;
     if (useBox) { on ? MusicBox.start() : MusicBox.stop(); }
     else if (ytReady) {
-      if (on) { if (yt.getCurrentTime() < SONG_START - 1) yt.seekTo(SONG_START, true); yt.playVideo(); }
-      else yt.pauseVideo();
+      if (on) { if (!swapping) { if (yt.getCurrentTime() < SONGS[song].from - 1) yt.seekTo(SONGS[song].from, true); setVol(0); yt.playVideo(); fadeTo(100, 2400); } else yt.playVideo(); nx && nx.playVideo && nx.playVideo(); }
+      else { if (nx && nx.pauseVideo) nx.pauseVideo(); if (!swapping) fadeTo(0, 450, () => { if (!playing) yt.pauseVideo(); }); else yt.pauseVideo(); }
     } else if (on) {
       wantPlay = true;
       setTimeout(() => { if (playing && !ytReady) switchToBox(); }, 8000);   // YouTube blocked or slow
