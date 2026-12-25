@@ -919,6 +919,32 @@
   .ch-cut.baked { left:calc(4% - 24px); top:calc(6% - 24px); width:calc(78% + 48px); max-width:none; }
   .ab-cut.baked { width:calc(min(100%,360px) + 48px); max-width:none; margin:-24px; }
 
+  /* ---------- first page: "I love you" in 60 languages becomes her ---------- */
+  #words { padding:0; min-height:100vh; min-height:100svh; overflow:hidden; background:#120805; color:#fff1dc; }
+  #words canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-2; touch-action:pan-y; }
+  .w-shade { position:absolute; left:0; right:0; top:0; height:26%; z-index:-1; pointer-events:none; background:linear-gradient(rgba(14,6,4,.85),rgba(14,6,4,0)); }
+  #words p, .w-tag { position:absolute; left:0; right:0; pointer-events:none; opacity:0; transition:opacity 1s ease; }
+  #words .melt.b { height:clamp(90px,16vh,150px); }
+  .w-love { top:42%; font:700 clamp(2.8rem,8vw,5.6rem)/1 Georgia,serif; color:#fff3dd; text-shadow:0 0 14px rgba(255,190,110,.9),0 0 46px rgba(255,140,50,.65); }
+  .w-cap { top:clamp(26px,5vh,54px); font:italic 500 clamp(1.7rem,4.6vw,3rem)/1.15 var(--serif); text-shadow:0 2px 14px rgba(0,0,0,.8); }
+  .w-hint { bottom:92px; font:600 1.3rem 'Caveat',cursive; color:#f6dcb4; text-shadow:0 1px 8px #000; }
+  #words .on { opacity:1 !important; }
+  #words .w-tag { right:auto; top:0; padding:5px 14px; border-radius:20px; white-space:nowrap; background:rgba(20,8,5,.82); border:1px solid rgba(246,214,160,.5);
+           font:italic 500 1.05rem var(--serif); color:#ffe9c6; transition:opacity .3s; }
+  .w-code { position:absolute; right:clamp(16px,3vw,48px); bottom:clamp(100px,15vh,150px); width:min(370px,30vw); text-align:left; border-radius:12px; overflow:hidden;
+            background:rgba(28,14,9,.88); border:1px solid rgba(246,214,160,.22); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .w-bar { display:flex; justify-content:space-between; padding:8px 12px; font:400 .74rem Consolas,Menlo,monospace; color:#b08c6c; border-bottom:1px solid rgba(246,214,160,.14); }
+  .w-bar b { font-weight:400; }
+  .w-code pre { height:11.4em; padding:10px 12px; font:400 .84rem/1.7 Consolas,Menlo,monospace; color:#f3dfc6; white-space:pre; overflow:hidden; }
+  .w-code pre i { font-style:normal; color:#6f523e; margin-right:12px; } .w-code pre em { font-style:normal; color:#ffbe78; } .w-code pre u { text-decoration:none; color:#ff9fb6; }
+  .w-again { position:absolute; right:clamp(16px,3vw,48px); bottom:54px; padding:7px 16px; border-radius:20px; background:rgba(28,14,9,.7); border:1px solid rgba(246,214,160,.4);
+             color:#f6dcb4; font:600 1.1rem 'Caveat',cursive; cursor:var(--cp); opacity:0; transition:opacity 1s; }
+  @media (max-width:900px) {
+    #words canvas { height:66svh; } #words::after { content:''; position:absolute; left:0; right:0; top:56svh; height:calc(10svh + 1px); z-index:-1; pointer-events:none; background:linear-gradient(rgba(18,8,5,0),#120805); } .w-love { top:29svh; }
+    .w-code { left:16px; right:16px; width:auto; bottom:auto; top:67svh; } .w-code pre { height:10.8em; font-size:.76rem; line-height:1.55; padding:7px 12px; }
+    #words .w-hint { top:60svh; bottom:auto; font-size:1.15rem; } .w-again { right:16px; bottom:34px; }
+  }
+
   /* ---------- pages melting into one another ---------- */
   .melt { position:absolute; left:0; right:0; height:clamp(150px,30vh,300px); z-index:-1; pointer-events:none; }
   .melt.t { top:-1px; } .melt.b { bottom:-1px; }
@@ -927,7 +953,7 @@
   .bridge svg { position:absolute; left:50%; top:-15px; width:30px; height:30px; margin-left:-14px; }
   .bridge span { position:absolute; left:0; right:0; top:58px; font:600 1.45rem/1 'Caveat',cursive; }
   .bridge.low i { top:0; height:62px; } .bridge.low svg { top:12px; } .bridge.low span { top:70px; }
-  #opening, #changed, #scrap, #journal, #top { padding-top:128px !important; }
+  #pinHero, #opening, #changed, #scrap, #journal, #top { padding-top:128px !important; }
   @media (max-width:760px) {
     .ph-l1 { font-size:3.05rem; } .ph-l2 { font-size:2.8rem; }
     #pinHero, #journal { padding-bottom:140px !important; } .ph-down { bottom:98px; }
@@ -971,6 +997,18 @@
 
 <!-- ================= BIRTHDAY ================= -->
 <main id="party" class="hidden">
+
+  <section id="words" aria-label="I love you in 60 languages, turning into Mridu">
+    <canvas id="wCanvas" role="img" aria-label="A portrait of Mridu made of the words I love you in 60 languages"></canvas>
+    <div class="w-shade"></div>
+    <p class="w-love">I love you</p>
+    <p class="w-cap a">one love, every language</p>
+    <p class="w-cap b">until it became you, Mridu</p>
+    <span class="w-tag" id="wTag"></span>
+    <div class="w-code" aria-hidden="true"><div class="w-bar"><span>for-mridu.ts</span><span><b id="wCount">1</b> “I love you”s</span></div><pre id="wLines"></pre></div>
+    <button class="w-again" id="wAgain" aria-label="Play it again">↻ again</button>
+    <p class="w-hint">touch her picture, every word in it is “I love you”</p>
+  </section>
 
   <section id="pinHero" class="pin" aria-label="Happy Birthday my love">
     <div class="ph-board">
@@ -1395,7 +1433,7 @@
     player.classList.remove('hidden');
     burst(200);
     buildScene(); buildCandles(); buildUs(); buildDetails(); buildStory(); buildReasons(); buildMovie(); buildLanterns();
-    buildPinIntro(); buildOpening(); setupReveal(); buildFlora(); blendPages(); setupEnvelope();
+    buildWords(); buildPinIntro(); buildOpening(); setupReveal(); buildFlora(); blendPages(); setupEnvelope();
     document.querySelectorAll('.bfly svg, .ab-bf svg').forEach(x => liftWings(x));
     document.querySelectorAll('svg.op-fly').forEach(x => liftWings(x, 'div', 'op-fly'));
     document.querySelectorAll('.ch-cut, .ab-cut').forEach(bakeSticker);
@@ -2127,7 +2165,7 @@
   }
   // one page melts into the next: both sides fade to the same shade, and a little thread carries on across the join
   function blendPages() {
-    const J = [['#pinHero', '#f1f0e8', 'it all begins with you', '#8a6a5c', 'low'], ['#opening', '#f5eae0', 'and then everything changed', '#a8566a', 'low'],
+  const J = [['#words', '#8f7567', 'today is all about you', '#fff1dc', ''], ['#pinHero', '#f1f0e8', 'it all begins with you', '#8a6a5c', 'low'], ['#opening', '#f5eae0', 'and then everything changed', '#a8566a', 'low'],
       ['#changed', '#ead9cf', 'so I kept every little piece', '#8e4a55', ''], ['#scrap', '#7d5049', 'and wrote it all down for us', '#f3e3c3', ''],
       ['#journal', '#2e0c17', 'which brings me to today', '#e6c98f', '']];
     const po = document.getElementById('poster');
@@ -2146,6 +2184,100 @@
     });
     const secs = [...document.querySelectorAll('main#party > section')];
     secs.slice(0, -1).forEach(x => bridge(x, ...(x._next || ['', '#e6c98f', ''])));
+  }
+
+  /* ================= first page: "I love you" in 60 languages becomes her ================= */
+  // the pictures photos/words-*.webp really are written with these words (made by tools/mosaic.mjs)
+  const WL = [["English","I love you"],["Bangla","আমি তোমাকে ভালোবাসি"],["Hindi","मैं तुमसे प्यार करता हूँ"],["Urdu","میں تم سے محبت کرتا ہوں"],["Arabic","أحبك"],["Persian","دوستت دارم"],["Turkish","Seni seviyorum"],["French","Je t’aime"],["Spanish","Te amo"],["Portuguese","Eu te amo"],["Italian","Ti amo"],["German","Ich liebe dich"],["Dutch","Ik hou van jou"],["Afrikaans","Ek is lief vir jou"],["Danish","Jeg elsker dig"],["Norwegian","Jeg elsker deg"],["Swedish","Jag älskar dig"],["Icelandic","Ég elska þig"],["Finnish","Rakastan sinua"],["Estonian","Ma armastan sind"],["Latvian","Es tevi mīlu"],["Lithuanian","Aš tave myliu"],["Polish","Kocham cię"],["Czech","Miluji tě"],["Slovak","Ľúbim ťa"],["Slovenian","Ljubim te"],["Croatian","Volim te"],["Serbian","Волим те"],["Bulgarian","Обичам те"],["Macedonian","Те сакам"],["Russian","Я тебя люблю"],["Ukrainian","Я тебе кохаю"],["Belarusian","Я цябе кахаю"],["Romanian","Te iubesc"],["Hungarian","Szeretlek"],["Albanian","Të dua"],["Greek","Σ’ αγαπώ"],["Irish","Is breá liom tú"],["Welsh","Rwy’n dy garu di"],["Catalan","T’estimo"],["Basque","Maite zaitut"],["Galician","Quérote"],["Latin","Te amo"],["Esperanto","Mi amas vin"],["Armenian","Ես քեզ սիրում եմ"],["Georgian","მე შენ მიყვარხარ"],["Azerbaijani","Səni sevirəm"],["Uzbek","Men seni sevaman"],["Kazakh","Мен сені сүйемін"],["Nepali","म तिमीलाई माया गर्छु"],["Marathi","माझं तुझ्यावर प्रेम आहे"],["Tamil","நான் உன்னை காதலிக்கிறேன்"],["Korean","사랑해"],["Japanese","愛してる"],["Chinese","我爱你"],["Thai","ฉันรักเธอ"],["Vietnamese","Anh yêu em"],["Indonesian","Aku cinta kamu"],["Filipino","Mahal kita"],["Swahili","Nakupenda"]];
+  const WMAP = "RRebbb333H00LL^^F1111UUS]]]```EEKK>>??66>>ggKbbbTiiiLkkUUaaaDDhh<<111@@@??BBSVVVKii[[ccccc333HHg___FFTkkG\\\\\\XX8CC>>>;;^^aa00^^111AAOO;;YY@@<<SFF333Whh\\\\\\[[PP```_T<<]]]997jj??VVV333>>4W1111XNNN668iiiEE11177BBg00111FF1111VV```99;;eR885MMjTTJP]]ZZR666511119NN00<<TTPP;;AADhhbbb```EE___IWWJ111::[ZZ==___ii@@GG??<<eYYOOFF111TM]]]PPXXNNhhDD5KK01111e```SdHGGYiiII<<81111kk??111\\\\\\NNTXXVVV222hd1111SLL:kkKDD17??1111cccccjOOOYS```22===EE\\\\1111IRR;;66df55MVVV4VVJ77```111cccccWWiiSdZ===QFF0<<T8f55IFF[[UU99>>JLL___66HHYSKK7eQQ:NNAAPPGdccccc;;;M:FFCCC;;1118LLehhKKPP66]]]SQQ```A???9VVVdii[[8LL]]]:e4BBbbbPPGhh77>>\\\\aaa1111X===fEEOOIIh___faaa22>>JJLL66a66iii111bbbJZAAMMOO@@HfDDLLSNNII5>>]]]222==FFjjYcccccXXOOTTPPXX``BBBVVccccccgWZ>>X00___HaaajjIii::9PP88bb333eeRfVVVG222Q7UUUTJSS??dkcccccc^^WFF111QQg333jjSPP@@333:DDbb00ii<<1111Y99XXaaeeBBPPAA```NNCCCW8??>>>__gg22LLjjEE664KSGG<<^^[[kk111PP<DDSkkK1111J1111TWWbb333PPPFEEEii:>>8hh```==eeUUQ??MMaaaNNI;;;;6669]]]NNNdYWkk11FGG111CCCJaaaSS??W661111dhhZNN\\\\\\j]]]222PP^^[[XXe___II==OOf7222Haaa___jjEEBB]]]C]]IIY222UUMMaaaCCCT@@JJXX;;==bbbQ[[hh>>DD111eeOOg9901111```KKTTccccc66222```0MMJ111XX__770DDiiiI==RRZVVV<<LL111HHCCfOOd4eccccc```\\\\\\gG:222bbbLL>>]]]??kkjAAIIMhh>DDVVVh99]]]UUbbbTdcccccAAWWM\\\\\\??ii222IKK```jCCCXXH:JJEEGFFWaaaFFPPCCCii@@gg^^hQ]]]kk222j1111@@MMRg77\\\\:???cccccd``^^;;;A88JJEE0bbb>>===H1111VVIIYNNTTJ99^^PPkkDG@@AA___H333WWXX111ccccc666e^^[[Q8NNNkk??\\\\\\UURRfKIIBB==PPPEELggJNN1111PPXX??:\\6TTBB1111L77g\\\\\\]]]CC___>>jjJXX===9QQhaaa[[eGGRPPMMZOOVV1111ccccc^^XXKjjYWW9___b<<```jjAAhhKII??GG]]DD222EE\\\\\\;;__JJiifLLFF7XX1111333e66bbb^^CCCd9SBBB22SEEEHVV_CCC1115591111^^WYQQUU00___NN8e;;PPHH<<OO```KTTbbbS??MDDaaahh>>IJJ]]]8222QUUUY66Rcccc111g1111[[G\\\\\\bb22299XXfBBHEEYYUU7:iiiZOOeMM111aaaAA48``KK;;333kkZCCC```QRR6NNOO1111^^PP8??CCC;;@@55KSbbbhh0d:XXAAVVVg==iii___k222ecccccTTaa77]]]M1111A]]]HH<NNN66OO99Rf```LLKeVVV:00BB5[[aaa111FFGG@@DDJSHWW22;;II___4ZjAA??^^\\\\\\\\\\\\Z111FF7cccSUUOOORii>>>JfDDKTT5^^AA222e66BBBQjj[[bb???CCdFF00XXY\\\\88;;ZNN111111100XX2249VBBkkYDD81111UU@@XX>>^^```T===__477Q99gIiii\\\\333HHPPNNcccccOOSSGRjjEE??666]]]QOO4\\\\<<ccccccLBBBIOOjj>>gHHWbbbAANNhhJEEd??@@PPPCC333^^===FF]]]kKKQ11117DDiiiI@@84h411199==___KKj<<DDIIkkM[[bbbSR^^8@@@66??VVVTCCC]]]EE0JJ111ccccc>>55XXaaPPPPPL00111===VVbbb333222PPdG]]]XXIUUUEEZccccc1111S5HHAhhDDBBB88g4WLLT77\\\\JFFKK@@kkf111311f00EE<<NN99OO1111e66RR7^^AAIMM4CC222FFKYY:8Zjj\\\\PPPVVSBBB>>d??5bbb___hh``4YJJE\\\\\\22RR111]]]S1111___F```KKX===JQQMiiid??DD111bbb:LLNN333OOIIccccc<<<AGG8??BB>>>iijjRaaaIXX==hhYY\\\\55LBBB8EEJ1111gHHVVOObbbfZ]]]kk3333[FFee7CCC``>>>PPAAG\\\\KKY:h11177d>>LUUUVVBBB@@TgMM111IIYKK[[9jjJf:iiiZH^^EEDDRRe\\\\FF666333]]];;CC___JJ>>gSLd00jjIRRDggJFFYCCC:PP___<<1111AAEE^^BBB333??VVV@@;;L666\\\\QQMbbb99HOONN333GGWccccNNdG]]]```hhfbbb\\\\YYe<<;;>>QQjUUU66PPDD==MMii1111111ggHLLBB@@XXEESWW9[[55HEEXXRJ11dii11114\\\\QQVV333[[PPAA:??@@@KWWgCCCkbbb990>>;;LLfXX7aaa66HHDD==YRRTUUaaagWW``222OO;;5CCC00MPP[[gVVV@@hhNNHH__]]]^^KKfccccc4<<kk111YYaa99==111166QAAII>>VV;;;8@@@KG^^___YY==JUUULccccc99fjje:W<<<g??EE333HHSd111OO\\\\\\>>hhAABBTXX```ZCCCMDDRR==hh33300>>K???^^k```4LLBB]]]UUd111122eNNNG<<bbbYCCCJfHHg661111VVVOOj99aaZZ@@RII\\\\A111J[[1111111FFYYMbbbH55==;;S222ccccc??Zgg@@>>___UUekk\\\\\\W```766OOO<<jj:00ii@@13??kkNNaaa^^QQ111RRhhOO<<JDDZ@@BBBSG:___666X222FFHCCCbbb```iid800IYLL>>UUU7___AAcccccJ66___LL^^aaa0QQZCCf111199gBB]]];;TTR1111111PPDD==UUU\\\\```<<VVVSEEe8NNNXXUUDD<<f]]]ccccccVVG77SOOKKREEW994NNJbbbhh111eeTdMjj;;111166gZZ333UUii00\\\\PPPFdRR7L@@dHLLT;;4gVVV222XYYOO111EE1111jjhCCC1111G99iiccccc333___eSkkBBBUU7^^KKPPNN00PPLT6660GGEE51111``YYg??^^8kkcccccJJSjfZ3333hIIDDM1111]]]bb>>ee111LLWOO77aaKK\\\\\\22e`___G^^cccccc669eeJSFF]]]XX1118gg111===DKK<<[[:dOOhhQQiibbb??;;I55@@>>VVVCCC]]]0_OOMjjfRRSX1111\\\\\\]]]dbbGGaa55ZW^^666iiUU@@HH8KKPP0TTk???I:1111333CCC<<EE8RRTg:7ReSEE222LLHMM>>WbbbT1111J551111111^^NNPP@@QQ7333===BBCCC]]]??VV:00OOXX```AAiiifa3322DD>>WWj1111FF\\\\cccccd4PPiiYY5bbb66<<<CC]]]LLVVVXSSf11199111RR==GKK??HBBBBB\\\\`@@^^<<<NNjj]]XXee:UUH1111??7ZZbb>>iiiPPLLRBBB58kkfgFFWWh333QQ66TTcccccDDAA==11166fhhHNNN==PP]]]GGOO;;5FFbbbQaaaii11119333EEE111W4^^AA??SdUU>>>@@<<8:MM__ee22gg1COO1111FFAAUUccccc___ISRR[[``aaaNNhhjjgYf???k333d400bbHHVVKK:EE;;2229<<LL55e0LL=YII111:TTDD>>^^gZaaaGBB41111@@FFccccc799Qiii\\\\===VVCCC```2255PPhheSdkkROOO333KMM7aabbbjj__IIgd3338:RR```UUVVVZ>>66PPNNN==]]]^^kkOODDQ\\\\\\111EE99<<HH[CCC;;GG5666A??>>]]]NNLL111;;cccccXXPPEEOO3333d<<<@@AABBaaa[[R___M\\\\\\900hh8VVVCCee==111PPPYaa\\\\\\1111333g[[aaaLLBBMMCCCjjKVVV]]]111AAHHUUcccccJGGbb;;;f__S11118hh<<77FRREE9911<<UUWWj===kkIGG>>111PPMM5??FF00aa```HH@@f^^7___QAA666bbYYOONNcccccTTSL1111dgEEdSGUUT2220CCCY3333@@66Mkk^^77W___Qaaa[[hhJDDH??OOOf:BB```PP111VVV55bbd<<;;;111ccccd111XXW]]]JJ66EEMMNNUU\\\\\\VV2220cccccc1114OO```Y==779@@iii111jjPP;;:^^333aaa>>CCC@@>>SHHAAebbbLNNNT22266jjPPVVV;;]]]W```cccccDDJg1111hh[55QUUU0___\\\\\\CC1111K===:X", WCOUNT = 7420;
+  function buildWords() {
+    const sec = document.getElementById('words'), cv = wCanvas, c = cv.getContext('2d'), $ = q => sec.querySelector(q);
+    const W = 3200, H = 1800, PX = 925, PW = 1350, F = [1270, 600], CL = [980, 350, 580, 500];
+    const SPOTS = [[1629, 422], [1934, 625], [1585, 916], [1454, 1396]];
+    const CODE = ["<em>type</em>('I love you')", 'const words = <em>inEveryLanguage</em>(60)', 'camera.<em>pullOut</em>({ slowly: true })', 'words.<em>turnInto</em>(<u>mridu</u>)', 'touch(eyes, smile, lily).<em>glow</em>()', '<em>happyBirthday</em>(<u>25</u>)'];
+    const AT = [.2, 1.8, 3.6, 7.4, 9.6, 14.6], END = 16.5;
+    const load = n => { const i = new Image(); i.src = `photos/words-${n}.webp`; return i.decode().then(() => createImageBitmap(i)); };                 // decoded once, so every frame is cheap
+    let img = null, t = 0, last = 0, running = false, started = false, tint = 0, view = null, px = 1;
+    let spot = null, spotA = 0, hover = null, hoverUntil = 0;                       // spot: [x, y] in picture coordinates
+    const lens = document.createElement('canvas'), lc = lens.getContext('2d'); lens.width = lens.height = 420;
+    const fit = () => { px = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.offsetWidth * px; cv.height = cv.offsetHeight * px; kick(); };
+    const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+    const plain = h => h.replace(/<[^>]+>/g, '').length;
+    const cut = (h, n) => { let out = '', k = 0, tag = false, open = ''; for (const ch of h) { if (ch === '<') tag = true; if (!tag && k >= n) break; out += ch; if (!tag) k++; if (ch === '>') tag = false; } return out; };
+    let codeKey = '';
+    function code() {
+      const st = AT.map((a, i) => Math.max(0, Math.min(plain(CODE[i]), Math.floor((t - a) * 22)))), key = st.join();
+      if (key === codeKey) return; codeKey = key;
+      wLines.innerHTML = CODE.map((h, i) => t >= AT[i] ? `<div><i>${i + 1}</i>${cut(h, st[i])}</div>` : '').join('');
+    }
+    function draw() {
+      const cw = cv.width, ch = cv.height; if (!cw) return;
+      c.fillStyle = '#120805'; c.fillRect(0, 0, cw, ch);
+      if (!img || t < 1.5) return;
+      const s1 = Math.max(ch / H, cw / 1500 * (cw < ch * 1.1 ? 1 : 0)), z0 = Math.max(5.6 * s1, cw / 575, ch / 495), k = ease((t - 2.4) / 6.2);
+      const s = z0 * Math.pow(s1 / z0, k), m = (z0 / s - 1) / (z0 / s1 - 1 || 1), x = F[0] + (W / 2 - F[0]) * m, y = F[1] + (H / 2 - F[1]) * m;
+      view = [s, cw / 2 - x * s, ch / 2 - y * s];
+      c.setTransform(s, 0, 0, s, view[1], view[2]); c.imageSmoothingQuality = 'low';
+      c.globalAlpha = ease((t - 1.5) / 1.1);
+      if (s < z0 * .97) c.drawImage(s < .62 ? img[3] : img[0], 0, 0, W, H);
+      const near = Math.min(1, Math.max(0, (s / px - 1) / .8)) || (s >= z0 * .97 ? 1 : 0);
+      if (near) { c.globalAlpha *= near; c.drawImage(img[2], CL[0], CL[1], CL[2], CL[3]); }
+      if (tint > 0) { c.globalAlpha = tint * .6; c.drawImage(s < .62 ? img[4] : img[1], PX, 0, PW, H); }
+      if (spot && spotA > .01) {                                                     // real colours wake up where she is touched
+        const r = 250, n = lens.width;
+        lc.globalCompositeOperation = 'copy'; lc.drawImage(img[1], spot[0] - PX - r, spot[1] - r, r * 2, r * 2, 0, 0, n, n);
+        lc.globalCompositeOperation = 'lighter'; lc.globalAlpha = .55; lc.drawImage(lens, 0, 0); lc.globalAlpha = 1;
+        lc.globalCompositeOperation = 'destination-in'; const g = lc.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+        g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)'); lc.fillStyle = g; lc.fillRect(0, 0, n, n);
+        c.globalAlpha = spotA; c.drawImage(lens, spot[0] - r, spot[1] - r, r * 2, r * 2);
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+    }
+    let tagKey = '';
+    function tag(show) {
+      wTag.classList.toggle('on', show); if (!show || !spot || !view) return;
+      const l = WL[WMAP.charCodeAt(Math.min(59, Math.max(0, Math.floor(spot[1] / 30))) * 80 + Math.min(79, Math.max(0, Math.floor(spot[0] / 40)))) - 48];
+      if (l && l[0] !== tagKey) { tagKey = l[0]; wTag.textContent = `${l[0]} · ${l[1]}`; }
+      const x = (spot[0] * view[0] + view[1]) / px, y = (spot[1] * view[0] + view[2]) / px, hw = wTag.offsetWidth / 2;
+      wTag.style.transform = `translate(${Math.min(cv.offsetWidth - hw * 2 - 8, Math.max(8, x - hw)).toFixed(0)}px,${Math.max(8, y - 74).toFixed(0)}px)`;
+    }
+    function step(now) {
+      if (sec.classList.contains('off') || document.hidden) { running = false; return; }
+      const dt = Math.min(.3, (now - last) / 1000); last = now;   // a slow phone skips frames, it does not slow the story down
+      if (started && t < END) t += dt;
+      $('.w-love').classList.toggle('on', t < 2);
+      $('.w-cap.a').classList.toggle('on', t > 2.8 && t < 6.4); $('.w-cap.b').classList.toggle('on', t > 7.6);
+      $('.w-hint').classList.toggle('on', t > 14.8); wAgain.classList.toggle('on', t >= END - .5);
+      wCount.textContent = Math.max(1, Math.round(WCOUNT * Math.pow(ease((t - 1.6) / 5.4), 3))).toLocaleString('en');
+      code();
+      tint = ease((t - 13.8) / 2);
+      const touching = hover && now < hoverUntil && t > 8.6, tour = t > 9.4 && t < 13.9;
+      if (touching) spot = spot ? [spot[0] + (hover[0] - spot[0]) * .25, spot[1] + (hover[1] - spot[1]) * .25] : hover.slice();
+      else if (tour) { const u = (t - 9.4) / 1.1, i = Math.min(3, Math.floor(u)), a = SPOTS[Math.max(0, i - 1)], b = SPOTS[i], q = ease((u - i) * 2.2); spot = [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }
+      spotA += ((touching || tour ? 1 : 0) - spotA) * .1;
+      tag(!!(touching || tour)); draw();
+      if (t < END || touching || spotA > .01) requestAnimationFrame(step); else running = false;   // nothing left to move: rest
+    }
+    function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+    const at = e => { const r = cv.getBoundingClientRect(); if (!view) return;
+      hover = [((e.clientX - r.left) * px - view[1]) / view[0], ((e.clientY - r.top) * px - view[2]) / view[0]];
+      hoverUntil = hover[0] > PX - 40 && hover[0] < PX + PW + 40 ? performance.now() + 1600 : 0; kick(); };
+    cv.addEventListener('pointermove', at, { passive: true }); cv.addEventListener('pointerdown', at, { passive: true });
+    wAgain.onclick = () => { t = 0; spot = null; spotA = 0; codeKey = ''; kick(); };
+    new ResizeObserver(fit).observe(cv);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es[0].isIntersecting) setTimeout(kick, 60); }).observe(sec);
+    addEventListener('visibilitychange', kick);
+    Promise.all(['sepia', 'color', 'close'].map(load)).then(async a => {
+      const half = b => createImageBitmap(b, { resizeWidth: b.width / 2, resizeHeight: b.height / 2, resizeQuality: 'high' });
+      a.push(await half(a[0]), await half(a[1]));
+      img = a; if (reduceMotion) { started = true; t = END; return kick(); }
+      // begin once the "tap to open" screen is gone, or straight away if the song is already playing
+      const t0 = performance.now();
+      const w = setInterval(() => {
+        const up = !gate.classList.contains('hidden') && gate.classList.contains('on'), seen = !gate.classList.contains('hidden');
+        if (reallyPlaying() || (seen && !up) || (!seen && performance.now() - t0 > 9000)) { clearInterval(w); started = true; kick(); }
+      }, 200);
+    }).catch(() => sec.remove());
   }
 
   /* ================= Pinterest-style intro sections ================= */
